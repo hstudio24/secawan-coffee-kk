@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Secawan Coffee House (sample design by HStudio)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --ink:#3A2212; --main:#7A4826; --main2:#61371B; --on:#fff; --tint:#F3E0C8; --tint2:#FBF3E7; --cream:#FFFBF4; --accent:#A85A14; --acctext:#7E4A22; --soft:#6A5442; --line:#EEDDC8; --shade:rgba(110,65,30,.28); --foot:#3A2212; --hero:linear-gradient(180deg,#C59A72 0,#E9D3B8 48%,#FFFBF4 100%); --r:20px; --br:99px; --ir:14px; --fb:"Figtree"; --fd:"Fraunces"; --fw:700; --fls:0em; --tray:#F1DEC2; --trayl:#D3AE7E; }
+  html { scroll-behavior: smooth; background: var(--cream); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--fb), "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: var(--ink); background: var(--cream); overflow-x: hidden; margin: 0; }
+  .d { font-family: var(--fd), "Songti SC", "SimSun", serif; font-weight: var(--fw); letter-spacing: var(--fls, -.01em); }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  .h2 { font-size: clamp(32px, 8.6vw, 46px); line-height: 1.1; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 18px; }
+  .muted { color: var(--soft); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 48px; padding: 0 1.35rem; border-radius: var(--br); font-weight: 700; text-align: center; line-height: 1.2; transition: transform .16s ease, background .2s ease, opacity .2s ease; -webkit-tap-highlight-color: transparent; }
+  .btn:active { transform: scale(.96); }
+  .btn-main { background: var(--main); color: var(--on); } .btn-main:hover { background: var(--main2); }
+  .btn-line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  :is(button, a, input, textarea, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #demoBanner { background: #FFF0C9; color: #5C4300; font: 600 12px/1.4 system-ui, sans-serif; text-align: center; padding: 6px 14px; }
+  #shopStatus { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 30px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; line-height: 1.25; background: var(--tint); color: var(--ink); }
+  #shopStatus i { width: 8px; height: 8px; border-radius: 9px; background: currentColor; flex: none; } #shopStatus small { font-size: 11px; opacity: .85; white-space: nowrap; }
+  #shopStatus[data-s="soon"] { background: #FFE5BF; color: #6E4100; } #shopStatus[data-s="closed"] { background: #43322F; color: #FFF6F1; } #shopStatus[data-s="closed"] i { background: #FF9C9C; }
+  @media (max-width: 359px) { .lang button { padding: 0 6px !important; } header .wrap { padding-inline: 14px; } header .btn { padding-inline: 10px !important; } #bagList .card > :first-child { width: 62px; height: 62px; } }
+  .lang button { min-height: 32px; padding: 0 9px; border-radius: 99px; font-size: 12px; font-weight: 700; } .lang [aria-pressed="true"] { background: var(--main); color: var(--on); }
+
+  /* ---- hero: every object in the picture is its own layer ---- */
+  #hero { position: relative; overflow: hidden; background: var(--hero); }
+  #scene { position: relative; width: 100%; max-width: 640px; margin-inline: auto; }
+  #scene .ly { position: absolute; will-change: transform; transform: translate3d(calc(var(--mx, 0) * var(--z) * 1px), calc((var(--my, 0) + var(--sy, 0)) * var(--z) * 1px), 0); }
+  #scene .ly img { display: block; width: 100%; height: auto; }
+  #scene .big img { filter: drop-shadow(0 18px 15px var(--shade)); }
+  .fl { animation: fl var(--t, 6s) ease-in-out var(--dl, 0s) infinite; }
+  @keyframes fl { 0%, 100% { transform: translateY(0) rotate(var(--r0, 0deg)); } 50% { transform: translateY(var(--up, -12px)) rotate(var(--r1, 3deg)); } }
+  .floor { position: absolute; left: 22%; right: 22%; bottom: 0; height: 4.5%; border-radius: 50%; background: var(--shade); filter: blur(13px); animation: sh 6s ease-in-out infinite; }
+  @keyframes sh { 0%, 100% { transform: scaleX(1); opacity: .9; } 50% { transform: scaleX(.86); opacity: .6; } }
+  .tag { position: relative; z-index: 2; font-size: 10.5px; font-weight: 700; color: var(--soft); }
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.25,1); } .rv.seen { opacity: 1; transform: none; }
+
+  /* ---- swipe show ---- */
+  #picks { position: relative; transition: background-color .6s ease; background-color: var(--tint); background-image: linear-gradient(rgba(255,255,255,.62), rgba(255,255,255,.34)); }
+  #track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: max(11vw, calc(50vw - 220px)); } #track::-webkit-scrollbar { display: none; }
+  .sl { flex: 0 0 min(78vw, 440px); scroll-snap-align: center; text-align: center; padding: 0 6px 6px; }
+  .sl .pic { height: clamp(236px, 68vw, 352px); position: relative; transform-origin: 50% 88%; transform: scale(calc(1 - var(--a, 0) * .2)); opacity: calc(1 - var(--a, 0) * .35); }
+  .sl .cut { position: absolute; left: 50%; transform: translateX(-50%); bottom: 9%; width: auto; max-width: 84%; object-fit: contain; }
+  .sl .plate { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); height: 94%; aspect-ratio: 1/1; border-radius: 50%; object-fit: cover; border: clamp(9px, 2.6vw, 14px) solid #fff; background: #fff; box-shadow: 0 18px 30px -12px var(--shade); }
+  .sl .board { position: absolute; left: 4%; right: 4%; bottom: 0; aspect-ratio: 4.3/1; border-radius: 50%; background: radial-gradient(50% 50% at 50% 46%, rgba(60,50,40,.12) 0, #F6F3EC 46%, #fff 74%, #fff 100%); box-shadow: 0 5px 0 rgba(70,55,40,.12), 0 22px 26px -8px rgba(60,55,40,.26); }
+  .sl .info { opacity: calc(1 - var(--a, 0) * 1.1); }
+  .arrow { position: absolute; top: 42%; z-index: 2; width: 52px; height: 52px; border-radius: 99px; background: #fff; display: none; place-items: center; box-shadow: 0 8px 22px -10px rgba(60,55,40,.5); } @media (min-width: 900px) { .arrow { display: grid; } }
+  .dots button { width: 34px; height: 30px; display: grid; place-items: center; } .dots i { width: 9px; height: 9px; border-radius: 9px; background: var(--ink); opacity: .25; transition: width .3s ease, opacity .3s ease; } .dots [aria-current="true"] i { width: 24px; opacity: 1; }
+
+  .lab { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 7px; }
+  .in { display: block; width: 100%; min-width: 0; min-height: 50px; border-radius: var(--ir); border: 1.5px solid var(--line); background: #fff; padding: 0 14px; font-size: 16px; color: var(--ink); -webkit-appearance: none; appearance: none; } textarea.in { padding-block: 12px; min-height: 76px; }
+  select.in { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 34px; }
+  .stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); background: #fff; color: #B0304F; border: 2px solid #B0304F; border-radius: 10px; padding: 3px 9px; font: 800 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; white-space: nowrap; }
+  .pick { border-radius: var(--ir); background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow .2s ease, background .2s ease; } .pick[aria-checked="true"] { box-shadow: inset 0 0 0 2.5px var(--main); background: var(--tint); }
+  .errbox { border-radius: var(--ir); padding: 12px 16px; font-weight: 600; font-size: 14.5px; background: #FBE5E7; color: #8A2338; }
+
+  .card { background: #fff; border-radius: var(--r); box-shadow: var(--cs, 0 8px 26px -16px var(--shade)); }
+  .tile { aspect-ratio: 1/1; border-radius: calc(var(--r) * .74); display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: hidden; flex-shrink: 0; }
+  .tile.c::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 8%; height: 5%; border-radius: 50%; background: rgba(50,40,30,.2); filter: blur(7px); }
+  .tile.c img { position: relative; z-index: 1; max-width: 84%; max-height: 80%; margin-bottom: 10%; }
+  .tile.p img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; } @media (hover: hover) { .card:hover .tile.p img { transform: scale(1.05); } }
+  .noimg::before { content: "🍽"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; opacity: .45; }
+  .clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } @media (max-width: 374px) { .clamp2 { -webkit-line-clamp: 3; } }
+  .tab { min-height: 44px; padding: 0 1.1rem; border-radius: var(--br); font-weight: 700; background: #fff; white-space: nowrap; flex: none; } .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+  #tabs { overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; } #tabs::-webkit-scrollbar { display: none; }
+  .modal { position: fixed; inset: 0; z-index: 60; display: none; justify-content: center; align-items: flex-end; } .modal.open { display: flex; } .scrim { position: absolute; inset: 0; background: rgba(38,32,30,.5); }
+  .sheet { position: relative; background: var(--cream); width: 100%; max-width: 470px; max-height: 92vh; max-height: 92dvh; border-radius: 26px 26px 0 0; display: flex; flex-direction: column; animation: up .28s cubic-bezier(.2,.9,.3,1); } @keyframes up { from { transform: translateY(60px); opacity: 0; } }
+  @media (min-width: 640px) { .modal { align-items: center; } .sheet { border-radius: 26px; } }
+  .sy { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .x { width: 42px; height: 42px; border-radius: 99px; background: #fff; font-size: 22px; line-height: 1; flex: none; }
+  .live::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 9px; margin-right: 7px; background: #2E9E5B; } .live[data-s="soon"]::before { background: #E08A00; } .live[data-s="closed"]::before { background: #C0392B; } .live { font-weight: 700; font-size: 14.5px; }
+  @media (min-width: 768px) { .place:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; align-content: start; grid-template-rows: auto auto auto 1fr; } .place:only-child dl { grid-column: 2; grid-row: 1 / 5; margin-top: 0; } .place:only-child dl > :first-child { border-top: 0 !important; } .place:only-child > .btn { align-self: start; } }
+  html:lang(zh-Hans) #hero h1, html:lang(zh-Hans) .h2, html:lang(zh-Hans) .d:not(#brand) { line-height: 1.16; letter-spacing: 0; }
+  .only-closed { display: none; } body.closed .only-closed { display: block; } body.closed .only-open { display: none; }
+  #mnav { position: fixed; inset: auto 0 0 0; z-index: 40; background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -8px 28px -14px var(--shade); padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #mnav :is(a, button) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; font-size: 11px; font-weight: 700; color: var(--soft); position: relative; z-index: 1; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: color .25s ease; }
+  #mnav svg { transition: transform .35s cubic-bezier(.34,1.4,.5,1); } #mnav .on { color: var(--ink); } #mnav .on svg { transform: scale(1.1); }
+  #mnavInd { position: absolute; left: 8px; top: 7px; width: calc((100% - 16px) / 5); height: 50px; padding: 0 3px; opacity: 0; transition: transform .42s cubic-bezier(.22,.9,.3,1), opacity .25s ease; pointer-events: none; } #mnavInd::before { content: ""; display: block; height: 100%; border-radius: 16px; background: var(--tint); }
+  .nb { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 10px; line-height: 16px; text-align: center; }
+  #toast { position: fixed; left: 50%; top: 108px; transform: translateX(-50%); z-index: 80; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 99px; opacity: 0; transition: opacity .25s ease; pointer-events: none; white-space: nowrap; max-width: 94vw; }
+  main section { scroll-margin-top: 94px; }
+  @media (max-width: 767px) { footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; } }
+  @media (min-width: 768px) { #mnav { display: none; } }
+  /* ---- build a box ---- */
+  .tray { position: relative; background: var(--tray); border-radius: calc(var(--r) + 6px); padding: 14px; box-shadow: inset 0 0 0 2px var(--trayl), inset 0 14px 26px -14px rgba(60,40,20,.35), 0 24px 34px -22px var(--shade); display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
+  .slot { position: relative; aspect-ratio: 1/1; border-radius: calc(var(--r) * .7); background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1.5px var(--trayl); display: grid; place-items: center; overflow: hidden; color: var(--soft); font-weight: 700; }
+  .slot img { position: absolute; inset: 0; width: 100%; height: 100%; } .slot img.k { object-fit: contain; padding: 9%; } .slot img.f { object-fit: cover; }
+  .slot.new img { animation: drop .5s cubic-bezier(.3,1.5,.5,1); } @keyframes drop { from { transform: translateY(-46px) scale(1.15); opacity: 0; } }
+  .ghost img { opacity: .2; filter: grayscale(.35); } .ghost b { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 99px; background: rgba(255,255,255,.94); color: var(--ink); font-size: 23px; line-height: 38px; text-align: center; box-shadow: 0 6px 14px -8px var(--shade); }
+  .slot em { position: absolute; right: 6px; top: 6px; z-index: 1; width: 24px; height: 24px; border-radius: 9px; background: rgba(255,255,255,.92); color: var(--ink); font-style: normal; line-height: 23px; font-size: 16px; text-align: center; }
+  .flav { display: flex; align-items: center; gap: 10px; text-align: left; padding: 7px 12px 7px 7px; min-height: 62px; } .flav .tile { width: 48px; border-radius: 12px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fl, .floor, .sheet, .slot img, .flake { animation: none !important; } #scene .ly { transform: none !important; } .rv { opacity: 1; transform: none; transition: none; } }
+  /* ---- Secawan Coffee House look ---- */
+  #picks::before { content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 14px; background-color: inherit; background-image: none; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 V6 Q9 -4 18 6 Q27 16 36 6 V14 Z'/%3E%3C/svg%3E") repeat-x 0 0/36px 14px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 V6 Q9 -4 18 6 Q27 16 36 6 V14 Z'/%3E%3C/svg%3E") repeat-x 0 0/36px 14px; }
+  #hero h1 { font-size: clamp(40px, 11vw, 72px); line-height: 1.04; } .h2 { line-height: 1.08; } html[lang^="zh"] #hero h1 { word-break: keep-all; font-size: clamp(38px, 10.6vw, 66px); line-height: 1.14; }
+  #grid .add { background: var(--tint); } @media (max-width: 359px) { #grid h3 { -webkit-line-clamp: 3; min-height: 0; } } .price { color: var(--acctext); } .tile.c { background-image: radial-gradient(62% 58% at 50% 46%, rgba(255,255,255,.74) 0, rgba(255,255,255,0) 100%); }
+  .sl .board { background: radial-gradient(50% 50% at 50% 46%, #FFFFFF 0, #FBF1E2 52%, #F3E0C8 82%); box-shadow: 0 5px 0 #D3AE7E, 0 22px 26px -8px var(--shade); }
+  @media (min-width: 768px) { #hero h1 { font-size: clamp(40px, 7.4vw, 72px); } html[lang^="zh"] #hero h1 { font-size: clamp(36px, 6.1vw, 66px); } }
+
+  /* ---- tap-to-pick stage (2026-12-24) ---- */
+  #picks { background-image: none; color: #fff; padding: 0; transition: background-color .7s ease; }   /* each cafe's own top edge (cafes.py) takes the section colour */
+  #picks .h2 { color: #fff; } #picks .sub { opacity: .86; }
+  #stage { position: relative; overflow: hidden; padding: 52px 0 30px; background: radial-gradient(72% 40% at 50% 42%, rgba(255,255,255,.22) 0, rgba(255,255,255,0) 100%); }
+  #stage > :not(#bokeh) { position: relative; z-index: 1; }
+  #bokeh { position: absolute; inset: 0; pointer-events: none; } #bokeh i { position: absolute; left: var(--x); bottom: -60px; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 34% 32%, rgba(255,255,255,.55) 0, rgba(255,255,255,.12) 46%, rgba(255,255,255,0) 70%); animation: rise var(--d) linear var(--w) infinite; } @keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate(18px, -760px); opacity: 0; } }
+  #track { display: block; height: clamp(240px, 68vw, 400px); margin-top: 6px; overflow: visible; padding: 0; touch-action: pan-y; outline: none; cursor: grab; } #track:focus-visible { box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); border-radius: 24px; }
+  .sl { position: absolute; inset: 0; pointer-events: none; }
+  .sl .gw { position: absolute; left: 50%; top: 45%; transform: translate(calc(-50% + var(--dx, 0px) * 1.6), -50%); font-family: var(--fd), "PingFang SC", "Microsoft YaHei", sans-serif; font-size: clamp(76px, 25vw, 230px); line-height: 1; white-space: nowrap; color: rgba(255,255,255,.15); text-transform: uppercase; opacity: 0; transition: opacity .5s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .sl .pic { position: absolute; inset: 2% 0 6%; height: auto; opacity: 0; transform: translateX(var(--dx, 0px)) scale(.84) rotate(var(--rot, 0deg)); transition: opacity .45s ease, transform .75s cubic-bezier(.2,.8,.2,1); }
+  .sl .fl { position: absolute; inset: 0; animation: bob 4.6s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(-9px); } }
+  .sl .cut { bottom: 9%; max-width: 86%; filter: drop-shadow(0 24px 20px rgba(0,0,0,.34)); }
+  .sl .plate { border-color: rgba(255,255,255,.9); height: 86%; bottom: 8%; box-shadow: 0 24px 30px -12px rgba(0,0,0,.45); }
+  .sl .shd { position: absolute; left: 50%; bottom: 5%; width: 56%; height: 8%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.34), rgba(0,0,0,0)); }
+  .sl.l { --dx: -70px; --rot: -10deg; } .sl.r { --dx: 70px; --rot: 10deg; } .sl.on .gw, .sl.on .pic { opacity: 1; } .sl.on .pic { transform: none; }
+  #thumbs { --n: 5; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; margin-top: 2px; }
+  #thumbs .th { flex: none; width: min(58px, calc((100vw - 84px - (var(--n) + 1) * 6px) / var(--n))); aspect-ratio: 1/1; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: rgba(255,255,255,.15); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); transition: transform .3s ease, background .3s ease, box-shadow .3s ease; }
+  #thumbs .th img { width: 80%; height: 80%; object-fit: contain; } #thumbs .th img.ph { width: 100%; height: 100%; object-fit: cover; }
+  #thumbs .th[aria-current="true"] { transform: scale(1.14); background: rgba(255,255,255,.32); box-shadow: inset 0 0 0 2.5px #fff, 0 8px 18px -8px rgba(0,0,0,.5); }
+  #thumbs .ar { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #fff; }
+  #pnum { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: .14em; opacity: .8; } #pnum i { width: 46px; height: 1.5px; background: currentColor; opacity: .6; }
+  #pinfo { text-align: center; margin-top: 10px; padding-inline: 18px; } #pinfo h3 { font-size: clamp(30px, 9.4vw, 46px); line-height: 1.05; text-shadow: 0 2px 12px rgba(0,0,0,.18); }
+  #pinfo .pd { margin: 8px auto 0; max-width: 21rem; font-size: 15.5px; line-height: 1.4; opacity: .9; min-height: 2.8em; } #pinfo .pp { margin: 6px 0 0; font-size: clamp(30px, 9vw, 40px); line-height: 1.1; }
+  #pinfo .padd { margin-top: 12px; background: #fff; color: var(--ink); min-width: 9.5rem; box-shadow: 0 10px 22px -10px rgba(0,0,0,.5); } #pinfo .padd:hover { background: var(--cream); }
+  #pinfo.pin { animation: pin .5s cubic-bezier(.2,.8,.2,1); } @keyframes pin { from { opacity: 0; transform: translateY(12px); } }
+  .marq { overflow: hidden; background: var(--ink); color: var(--cream); padding: 13px 0; font-family: var(--fd), "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 19px; letter-spacing: .03em; } .marq > div { display: flex; width: max-content; animation: marq 28s linear infinite; } .marq span { padding-right: .7em; white-space: nowrap; } @keyframes marq { to { transform: translateX(-50%); } }
+  #picks .stockNote { background: var(--cream); color: var(--soft); padding: 10px 16px 4px; margin: 0; }
+  @media (min-width: 900px) { #stage { padding-top: 64px; } #pinfo .pd { max-width: 26rem; } }
+  @media (prefers-reduced-motion: reduce) { .sl .fl, #bokeh i, .marq > div, #pinfo.pin { animation: none; } #bokeh { display: none; } }
+  /* ---- smooth scroll motion + fly into bag (2026-12-24) ---- */
+  .rv { filter: blur(6px); transform: translateY(34px) scale(.985); transition: opacity .8s ease, transform 1s cubic-bezier(.16,.84,.24,1), filter .8s ease; } .rv.seen { filter: none; }
+  #grid .ci { opacity: 0; transform: translateY(38px) scale(.94); } #grid.go .ci { animation: cardIn .75s cubic-bezier(.16,.84,.24,1) both; animation-delay: calc(var(--k) * 75ms); } @keyframes cardIn { to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: view()) {
+    #track { animation: stageIn linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; } @keyframes stageIn { from { opacity: .2; transform: translateY(60px) scale(.82); } }
+    #grid .tile img, #places img { animation: zoomIn linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; } @keyframes zoomIn { from { transform: scale(1.14); } }
+  }
+  .fly { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; will-change: transform, opacity; backface-visibility: hidden; } .fly img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); } .fly.round img { object-fit: cover; border-radius: 50%; border: 3px solid #fff; }
+  .bump { animation: bump .55s cubic-bezier(.3,1.5,.5,1); } @keyframes bump { 35% { transform: scale(1.22) rotate(-6deg); } 65% { transform: scale(.96) rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .rv { filter: none; } #grid .ci { opacity: 1; transform: none; } #grid.go .ci, #track, #grid .tile img, #places img, .bump { animation: none !important; } }
+  /* ---- swipe follows the finger (2026-12-24) ---- */
+  #stage { touch-action: pan-y; overscroll-behavior-x: contain; -webkit-user-select: none; user-select: none; } #stage img { -webkit-user-drag: none; } #track { cursor: grab; } #track.drag { cursor: grabbing; }
+  .sl.on .pic { transform: translateX(var(--drag, 0px)) rotate(calc(var(--dn, 0) * .045deg)); } .sl.on .gw { transform: translate(calc(-50% + var(--drag, 0px) * 1.5), -50%); }
+  #track.drag .sl .pic, #track.drag .sl .gw { transition: none; }
+</style>
+</head>
+<body>
+<div id="demoBanner" data-i="banner"></div>
+
+<header class="sticky top-0 z-40" style="background:var(--cream)">
+  <div class="wrap h-16 flex items-center justify-between gap-2">
+    <a href="#top" id="brand" class="d leading-[1.02] min-w-0"><span class="block text-[21px] min-[360px]:text-[24px] leading-none whitespace-nowrap">Secawan</span><span class="block text-[8.5px] min-[360px]:text-[9.5px] tracking-[.12em] mt-1 whitespace-nowrap" style="font-family:var(--fb);font-weight:800">COFFEE HOUSE · KUDAT</span></a>
+    <nav class="hidden md:flex gap-6 text-[15px] font-semibold" aria-label="Sections"><a href="#picks" data-i="nPicks"></a><a href="#special" data-i="nSpecial"></a><a href="#menu" data-i="nMenu"></a><a href="#find" data-i="nFind"></a></nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <div id="langSwitch" class="lang flex bg-white rounded-full p-0.5" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="bm">BM</button><button type="button" data-lang="zh">中文</button></div>
+      <button type="button" data-do="bag" class="btn btn-main !px-3 !min-h-[42px]" aria-label="Open bag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="headerBadge">0</span></button>
+    </div>
+  </div>
+  <div id="shopStatus" role="status" data-s="open"><i></i><span id="statusText"></span><small data-i="sample"></small></div>
+</header>
+
+<main id="top">
+  <section id="hero">
+    <div class="wrap pt-7 pb-7 md:py-12 grid md:grid-cols-2 gap-2 md:gap-8 items-center">
+      <div id="heroText" class="relative z-10">
+        <h1 class="d" data-i="h1"></h1>
+        <p class="mt-4 text-[17px] leading-relaxed max-w-[30rem]" data-i="sub"></p>
+        <div id="heroBtns" class="mt-6 flex flex-wrap gap-3"><a href="#menu" class="btn btn-main" data-i="ctaMenu"></a><a href="#special" class="btn btn-line" data-i="ctaSpecial"></a></div>
+      </div>
+      <div id="heroPic"><div id="scene" aria-hidden="true"></div><p class="tag text-center mt-2" data-i="aiTag"></p></div>
+    </div>
+  </section>
+
+  <section id="picks">
+    <div id="stage">
+      <div id="bokeh" aria-hidden="true"><i style="--x:6%;--s:34px;--d:15s;--w:-2s"></i><i style="--x:18%;--s:16px;--d:11s;--w:-7s"></i><i style="--x:31%;--s:46px;--d:19s;--w:-12s"></i><i style="--x:47%;--s:22px;--d:13s;--w:-4s"></i><i style="--x:62%;--s:38px;--d:17s;--w:-9s"></i><i style="--x:76%;--s:18px;--d:12s;--w:-1s"></i><i style="--x:88%;--s:30px;--d:16s;--w:-6s"></i><i style="--x:96%;--s:14px;--d:10s;--w:-3s"></i></div>
+      <div class="wrap text-center rv"><h2 class="d h2" data-i="picksT"></h2><p class="mt-1.5 sub" data-i="picksS"></p></div>
+      <div id="track" tabindex="0" aria-label="Our picks"></div>
+      <div id="thumbs"></div>
+      <p id="pnum" aria-hidden="true"></p>
+      <div id="pinfo" aria-live="polite"></div>
+    </div>
+    <div class="marq" aria-hidden="true"><div><span></span><span></span></div></div>
+    <p class="tag text-center stockNote" data-i="stock"></p>
+  </section>
+
+  <section id="special" class="py-14 sm:py-16">
+    <div class="wrap">
+      <div class="rv max-w-[40rem]"><h2 class="d h2" data-i="spT"></h2><p class="mt-2 text-[16.5px] leading-relaxed muted" data-i="spS"></p></div>
+      <div class="mt-6 grid md:grid-cols-2 gap-7 items-start">
+        <div class="rv md:sticky md:top-32 min-w-0"><div class="flex gap-2 mb-3" id="boxSizes" role="radiogroup"></div><div id="tray" class="tray"></div><p id="boxCount" class="mt-3 text-center font-bold" aria-live="polite"></p></div>
+        <div class="space-y-5 min-w-0">
+          <div><span class="lab" data-i="boxPick"></span><div id="flavs" class="grid grid-cols-2 gap-2"></div></div>
+          <div class="places hidden"></div>
+          <div class="grid grid-cols-2 gap-3"><div class="min-w-0"><label class="lab" for="preDate" data-i="fDate"></label><input id="preDate" type="date" class="in" /></div><div class="min-w-0"><label class="lab" for="preTime" data-i="fTime"></label><select id="preTime" class="in"></select></div></div>
+          <p id="preHint" class="text-[13.5px] muted !mt-2"></p>
+          <div><label class="lab" for="preName" data-i="fName"></label><input id="preName" class="in" autocomplete="name" maxlength="40" /></div>
+          <div><label class="lab" for="preNote" data-i="instr"></label><textarea id="preNote" class="in" rows="2" maxlength="140" data-ph="preNotePh"></textarea></div>
+          <p id="preErr" role="alert" class="errbox hidden"></p>
+          <button type="button" id="preBtn" class="btn btn-main w-full text-[17px]"></button>
+          <p class="tag" data-i="optSample"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="py-14 sm:py-16" style="background:var(--tint2)">
+    <div class="wrap">
+      <div class="rv"><h2 class="d h2" data-i="menuT"></h2><p class="mt-1.5 muted" data-i="menuS"></p></div>
+      <p id="closedNote" class="only-closed mt-3 bg-white rounded-2xl px-4 py-3 font-semibold text-[14.5px]"></p>
+      <div class="places hidden mt-4"></div>
+      <div id="tabs" class="mt-5 flex gap-2" role="tablist"></div>
+      <div id="grid" class="mt-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+    </div>
+  </section>
+
+  <section id="find" class="py-14 sm:py-16">
+    <div class="wrap"><h2 class="d h2 rv" data-i="findT"></h2><div id="places" class="mt-6 grid md:grid-cols-2 gap-5"></div><p class="tag mt-4" data-i="hoursN"></p></div>
+  </section>
+</main>
+
+<footer class="py-10" style="background:var(--foot);color:#FBF6EC"><div class="wrap"><p class="d text-[24px]">Secawan Coffee House</p><p class="mt-3 text-[14px] leading-relaxed max-w-[42rem] opacity-90" data-i="foot"></p><p class="mt-4 font-bold" data-i="credit"></p></div></footer>
+
+<nav id="mnav" aria-label="Quick navigation"><span id="mnavInd" aria-hidden="true"></span>
+  <a href="#picks" data-sec="picks"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8Z"/></svg><span data-i="nPicks"></span></a>
+  <a href="#special" data-sec="special"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4"/><path d="M12 4v16M4 13h16"/></svg><span data-i="nSpecial"></span></a>
+  <a href="#menu" data-sec="menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.500a2.500 2.500 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span data-i="nMenu"></span></a>
+  <button type="button" data-do="bag"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span data-i="nBag"></span><span id="mBadge" class="nb hidden">0</span></button>
+  <a href="#find" data-sec="find"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span data-i="nFind"></span></a>
+</nav>
+
+<div id="optModal" class="modal" aria-hidden="true"><div class="scrim" data-close="optModal"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="optName">
+  <div class="p-4 flex items-center gap-3"><div id="optImg" class="w-[92px] shrink-0"></div><div class="flex-1 min-w-0"><h3 id="optName" class="d text-[22px] leading-tight"></h3><p id="optPrice" class="mt-1 font-bold"></p></div><button type="button" id="optClose" class="x self-start" data-close="optModal" aria-label="Close">×</button></div>
+  <div class="sy px-4 pb-4 space-y-5 flex-1">
+    <p id="optDesc" class="text-[15px] leading-snug muted"></p>
+    <div class="flex items-center justify-between"><span class="font-bold" data-i="qty"></span><div class="flex items-center gap-3 bg-white rounded-full p-1"><button type="button" data-oq="-1" class="w-11 h-11 rounded-full text-xl font-bold" style="background:var(--tint)" aria-label="Less">−</button><b id="optQty" class="w-6 text-center text-lg"></b><button type="button" data-oq="1" class="w-11 h-11 rounded-full text-xl font-bold" style="background:var(--tint)" aria-label="More">+</button></div></div>
+    <div id="optGroups" class="space-y-5"></div>
+    <div><label class="lab" for="optNote" data-i="instr"></label><textarea id="optNote" class="in" rows="2" maxlength="140" data-ph="instrPh"></textarea></div>
+    <p class="tag" data-i="optSample"></p>
+  </div>
+  <div class="p-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))"><button type="button" id="optConfirm" class="btn btn-main w-full text-[17px]"></button></div>
+</div></div>
+
+<div id="bagModal" class="modal" aria-hidden="true"><div class="scrim" data-close="bagModal"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bagT">
+  <div class="p-4 flex items-center justify-between"><h2 id="bagT" class="d text-[26px]" data-i="bagT"></h2><button type="button" class="x" data-close="bagModal" aria-label="Close">×</button></div>
+  <div class="sy px-4 pb-4 flex-1 space-y-4"><div id="bagList" class="space-y-3"></div>
+    <div id="bagForm" class="hidden space-y-4"><div class="only-open rounded-2xl p-4" style="background:var(--tint)"><p class="text-[13px] font-bold" data-i="estT"></p><p id="bagEst" class="d text-[29px] leading-tight"></p><p class="text-[13px]" data-i="estN"></p></div>
+      <div class="places hidden"></div>
+      <div><label class="lab" for="custName" data-i="fName"></label><input id="custName" class="in" autocomplete="name" maxlength="40" /></div>
+      <div id="payBox"><span class="lab" data-i="payT"></span><div class="flex gap-2" role="radiogroup"><button type="button" role="radio" id="payPick" data-pay="pickup" class="pick flex-1 min-h-[46px] px-3 font-semibold text-[14.5px]" data-i="payPick"></button><button type="button" role="radio" id="payQrBtn" data-pay="qr" class="pick flex-1 min-h-[46px] px-3 font-semibold text-[14.5px]" data-i="payQr"></button></div>
+        <div id="payQr" class="hidden mt-3 rounded-2xl p-4 text-center" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)"><p class="text-[13px] font-bold" data-i="payScan"></p><div class="relative mx-auto mt-2" style="width:176px"><img id="payImg" alt="Sample QR code (fake)" class="w-full block rounded-xl" /><span class="stamp" data-i="paySample"></span></div>
+          <dl class="mt-3 text-left text-[14px] leading-snug"><div class="flex justify-between gap-3 py-1"><dt class="muted" data-i="payAmt"></dt><dd id="payAmt" class="font-bold"></dd></div><div class="flex justify-between gap-3 py-1" style="border-top:1px solid var(--line)"><dt class="muted" data-i="payBank"></dt><dd id="payBankV"></dd></div><div class="flex justify-between gap-3 py-1" style="border-top:1px solid var(--line)"><dt class="muted" data-i="payAcc"></dt><dd id="payAccV" class="whitespace-nowrap"></dd></div><div class="flex justify-between gap-3 py-1" style="border-top:1px solid var(--line)"><dt class="muted" data-i="payName"></dt><dd id="payNameV" class="text-right"></dd></div></dl>
+          <p class="tag mt-2 text-left" data-i="payNote"></p></div></div>
+      <p id="bagErr" role="alert" class="errbox hidden"></p></div></div>
+  <div id="bagFoot" class="hidden p-4 space-y-3" style="border-top:1px solid var(--line);padding-bottom:calc(1rem + env(safe-area-inset-bottom))"><div class="flex justify-between font-bold text-lg"><span data-i="subtotal"></span><span id="bagTotal"></span></div><p id="bagClosed" class="only-closed text-[14px] font-semibold text-center"></p><button type="button" id="reviewBtn" class="btn btn-main w-full text-[17px]" data-i="review"></button></div>
+</div></div>
+
+<div id="sumModal" class="modal" style="z-index:70" aria-hidden="true"><div class="scrim" data-close="sumModal"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sumT">
+  <div class="p-4 flex items-center justify-between gap-3"><h2 id="sumT" class="d text-[24px] leading-tight" data-i="sumT"></h2><button type="button" class="x" data-close="sumModal" aria-label="Close">×</button></div>
+  <div class="sy px-4 pb-2 flex-1"><p class="text-[14.5px] muted" data-i="sumS"></p><pre id="sumText" class="mt-3 rounded-2xl p-4 text-[14px] leading-relaxed whitespace-pre-wrap break-words" style="font-family:inherit;background:#E2F5D6"></pre></div>
+  <div class="p-4 flex gap-3" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))"><button type="button" class="btn btn-line" data-close="sumModal" data-i="back"></button><a id="sendWa" class="btn btn-main flex-1" target="_blank" rel="noopener noreferrer" data-i="openWa"></a></div>
+</div></div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+/* ================= CONFIG (edit here) ================= */
+const CONFIG = {
+  NAME: "Secawan Coffee House",
+  /* fake number until the owner approves */
+  WA_BASE: "https://wa.me/600000000000",
+  /* Joanne's AI picture, cut into see-through pieces */
+  HERO: "img/hero/",
+  SCENE_RATIO: "77.4/74.4",
+  /* TO CONFIRM with the owner (public listings). hours: 0 = Sunday, null = closed. Sabah time */
+  PLACES: [{"n": ["Arked MARA, Kudat", "Arked MARA, Kudat", "古达 Arked MARA"], "p": ["Secawan Coffee House, Kudat", "Secawan Coffee House, Kudat", "Secawan Coffee House，Kudat"], "q": "Secawan Coffee House Kudat", "a": "Bangunan Arked MARA, Jalan OKK Haji Abdul Ghani, Kudat, Sabah", "hours": {"0": ["08:00", "20:00"], "1": ["08:00", "20:00"], "2": ["08:00", "20:00"], "3": ["08:00", "20:00"], "4": ["08:00", "20:00"], "5": ["08:00", "20:00"], "6": ["08:00", "20:00"]}}],
+  CHOOSE_PLACE: false,
+  TZ: "Asia/Kuching",
+  SOON_MIN: 30,
+  /* sample rule: how many days ahead a pre-order must be */
+  PRE_DAYS: 1,
+  /* sample pickup estimate, minutes */
+  PREP_BASE: 10,
+  PREP_PER_ITEM: 2,
+  PREP_RANGE: 5,
+  ICED_EXTRA: 1,
+  REF: "SCW",
+  EMPTY_IMG: "croissant",
+  /* SAMPLE payment details: fake bank, fake account, fake QR (its text says it is fake). Never put a real one here until the owner approves */
+  PAY: {"BANK": "Sample Bank", "ACC": "0000 0000 0000", "NAME": "Secawan (sample)", "QR": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27156%27%20height%3D%27156%27%20class%3D%27segno%27%3E%3Cg%20transform%3D%27scale%284%29%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M0%200h39v39h-39z%27%2F%3E%3Cpath%20class%3D%27qrline%27%20stroke%3D%27%233a2212%27%20d%3D%27M3%203.5h7m2%200h2m1%200h8m1%200h1m4%200h7m-33%201h1m5%200h1m2%200h3m1%200h3m2%200h1m2%200h4m1%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h2m3%200h1m5%200h2m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m1%200h4m4%200h1m3%200h2m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m4%200h1m1%200h2m3%200h1m4%200h1m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h3m1%200h4m3%200h1m6%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-24%201h1m1%200h1m3%200h4m2%200h2m-23%201h1m2%200h1m1%200h2m1%200h1m2%200h4m1%200h1m2%200h5m1%200h1m1%200h1m-27%201h1m2%200h1m4%200h2m2%200h1m3%200h2m1%200h2m1%200h3m3%200h1m1%200h2m-31%201h2m2%200h5m2%200h2m3%200h3m3%200h4m1%200h2m1%200h1m-33%201h3m1%200h1m2%200h3m2%200h2m1%200h1m3%200h3m5%200h1m1%200h1m2%200h1m-30%201h1m1%200h2m2%200h2m3%200h1m1%200h3m1%200h1m3%200h4m2%200h2m-31%201h3m1%200h1m5%200h2m1%200h3m2%200h4m1%200h1m1%200h1m1%200h1m1%200h1m-31%201h9m1%200h2m5%200h2m3%200h5m4%200h1m-32%201h3m1%200h2m1%200h1m1%200h2m2%200h3m1%200h5m1%200h1m3%200h1m1%200h1m1%200h2m-33%201h1m1%200h1m1%200h1m1%200h2m1%200h1m1%200h3m1%200h1m1%200h1m1%200h3m2%200h1m1%200h1m5%200h1m-31%201h2m1%200h1m2%200h2m1%200h1m1%200h2m2%200h1m2%200h1m2%200h1m2%200h1m3%200h2m-31%201h2m2%200h2m3%200h2m1%200h1m2%200h1m1%200h1m3%200h1m4%200h1m1%200h1m1%200h2m-33%201h2m1%200h3m1%200h1m1%200h1m2%200h1m1%200h2m1%200h1m1%200h7m1%200h2m2%200h1m-31%201h1m3%200h2m3%200h1m3%200h1m1%200h2m1%200h1m3%200h3m3%200h3m-31%201h1m1%200h2m2%200h1m2%200h2m2%200h1m3%200h1m1%200h1m1%200h1m3%200h1m2%200h1m1%200h1m-32%201h3m1%200h3m1%200h1m2%200h4m1%200h1m2%200h1m2%200h1m2%200h3m2%200h1m1%200h1m-32%201h5m2%200h2m1%200h1m2%200h1m1%200h1m1%200h2m1%200h2m1%200h3m2%200h1m-30%201h1m1%200h5m10%200h1m2%200h3m1%200h6m-22%201h1m2%200h3m3%200h1m1%200h6m3%200h1m3%200h1m-33%201h7m2%200h2m5%200h1m1%200h1m2%200h4m1%200h1m1%200h1m1%200h2m-32%201h1m5%200h1m1%200h1m2%200h1m1%200h2m1%200h3m1%200h3m1%200h1m3%200h2m1%200h1m-32%201h1m1%200h3m1%200h1m6%200h1m1%200h2m4%200h2m1%200h5m3%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m1%200h3m4%200h2m3%200h1m2%200h1m-30%201h1m1%200h3m1%200h1m2%200h1m3%200h1m6%200h1m1%200h2m2%200h4m2%200h1m-33%201h1m5%200h1m6%200h1m2%200h3m1%200h6m1%200h2m-29%201h7m1%200h1m1%200h1m5%200h1m4%200h1m2%200h1m3%200h2m1%200h1%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"}
+};
+/* All items and prices are SAMPLES. img = our own cut-out in img/, ph = Unsplash photo id. pick = place in the swipe show, h = picture height in it (%). n/d = [EN, BM, 中文] */
+const ITEMS = [
+  {"id": "croissant", "cat": "bake", "price": 7, "tint": "#F6E1B8", "n": ["Butter Croissant", "Croissant Mentega", "牛油可颂"], "d": ["Flaky outside, soft inside", "Rangup di luar, lembut di dalam", "外酥内软"], "img": "croissant", "pick": 1, "h": 80, "deep": "#8A5320"},
+  {"id": "almond", "cat": "bake", "price": 10, "tint": "#F4DFC0", "n": ["Almond Croissant", "Croissant Badam", "杏仁可颂"], "d": ["Toasted almonds and powdered sugar", "Badam bakar dan gula halus", "烤杏仁片和糖粉"], "img": "almond", "pick": 3, "h": 80, "deep": "#6F3A22", "w": ["Almond", "Badam", "杏仁"]},
+  {"id": "painchoc", "cat": "bake", "price": 9, "tint": "#EBD6C2", "n": ["Chocolate Croissant", "Croissant Coklat", "巧克力可颂"], "d": ["Dark chocolate inside flaky layers", "Coklat pekat dalam lapisan rangup", "酥皮里包着黑巧克力"], "img": "painchoc", "h": 74},
+  {"id": "matcha", "cat": "bake", "price": 10, "tint": "#E1EACB", "n": ["Matcha Croissant", "Croissant Matcha", "抹茶可颂"], "d": ["Filled with green tea cream", "Berisi krim teh hijau", "抹茶奶油夹心"], "img": "matcha", "pick": 5, "h": 84, "deep": "#46691F", "w": ["Matcha", "Matcha", "抹茶"]},
+  {"id": "cortado", "cat": "drink", "price": 10, "tint": "#EAD6C0", "n": ["Cortado", "Cortado", "可塔朵"], "d": ["Espresso and a little warm milk, half and half", "Espreso dan sedikit susu hangat, separuh-separuh", "浓缩咖啡与温牛奶，各一半"], "drink": 1, "hot": 1, "img": "cortado", "pick": 2, "h": 86, "deep": "#5C3A28"},
+  {"id": "hot", "cat": "drink", "price": 11, "tint": "#F0E0CE", "n": ["Hot Latte", "Latte Panas", "热拿铁"], "d": ["Espresso and steamed milk", "Espreso dan susu panas", "浓缩咖啡与热牛奶"], "drink": 1, "hot": 1, "img": "hot", "pick": 4, "h": 80, "deep": "#8E4A2C"},
+  {"id": "latte", "cat": "drink", "price": 11, "tint": "#EFDFC6", "n": ["Iced Latte", "Latte Ais", "冰拿铁"], "d": ["Espresso and cold milk", "Espreso dan susu sejuk", "浓缩咖啡与冰牛奶"], "drink": 1, "img": "latte", "h": 92}
+];
+const TABS = [["bake", ["Croissants", "Croissant", "可颂"]], ["drink", ["Coffee", "Kopi", "咖啡"]]];
+const BOX = {"sizes": [4, 6], "flavours": ["croissant", "almond", "painchoc", "matcha"]};   // sample sizes; flavours = item ids
+/* Hero pieces cut from Joanne's AI picture: [file, left %, top %, width %, depth, big?] */
+const SCENE = [["crois1", 0.67, 45.0, 52.87, 13, 1], ["crois2", 44.45, 11.14, 54.0, 13, 1], ["glass", 68.8, 42.9, 30.53, 17, 1], ["mug", 14.43, 3.92, 38.99, 17, 1], ["butter", 55.94, 76.24, 12.24, 26, 0], ["bean1", 56.69, 2.74, 6.56, 29, 0], ["bean2", 11.65, 32.8, 7.19, 32, 0], ["bean3", 69.56, 87.01, 7.57, 35, 0], ["flake1", 33.6, 40.93, 7.57, 26, 0], ["flake2", 53.03, 68.63, 5.8, 29, 0], ["flake3", 17.07, 90.29, 8.2, 32, 0], ["flake4", 87.23, 34.63, 4.79, 35, 0]], BACKDROP = `<div class="ly" style="left:4%;top:3%;width:92%;--z:4"><svg viewBox="0 0 300 300" fill="none" style="display:block;width:100%"><path d="M14 300V150a136 136 0 0 1 272 0v150Z" fill="#FDF4E6"/><path d="M27 300V150a123 123 0 0 1 246 0v150" stroke="#C99A66" stroke-width="2.500"/></svg></div>`;
+
+/* ================= WORDS: [EN, BM, 中文] ================= */
+const T = {
+  sample: ["(sample hours)", "(waktu contoh)", "（示例时间）"],
+  nPicks: ["Picks", "Pilihan", "精选"],
+  nMenu: ["Menu", "Menu", "菜单"],
+  nBag: ["Bag", "Beg", "购物袋"],
+  nFind: ["Find us", "Lokasi", "位置"],
+  banner: ["DEMO ONLY: a sample design by HStudio, not the official website. Menu, prices and the payment QR are samples.", "DEMO SAHAJA: contoh oleh HStudio, bukan laman rasmi. Menu, harga dan QR bayaran adalah contoh.", "仅为演示：HStudio 的样板设计，并非官方网站。菜单、价格与付款二维码均为示例。"],
+  ctaMenu: ["See the menu", "Lihat menu", "查看菜单"],
+  aiTag: ["AI-generated sample picture, not the café's own", "Gambar contoh dijana AI, bukan milik kafe ini", "AI 生成的示例图片，并非本店照片"],
+  stock: ["Sample pictures (free stock and AI), to be replaced with the café's own", "Gambar contoh (stok percuma dan AI), akan diganti dengan foto kafe sendiri", "示例图片（免费图库与 AI），将换成店家自己的照片"],
+  picksT: ["Our picks", "Pilihan kami", "店家精选"],
+  picksS: ["Swipe or tap a picture to choose", "Leret atau tekan gambar untuk pilih", "左右滑动或点小图挑选"],
+  marqEnd: ["Order ahead, pick up", "Tempah dulu, ambil sendiri", "提前下单，到店自取"],
+  menuT: ["Menu", "Menu", "菜单"],
+  menuS: ["For pickup today. Sample photos and prices (RM).", "Untuk diambil hari ini. Foto dan harga contoh (RM).", "今日自取。照片与价格均为示例（令吉）。"],
+  add: ["+ Add", "+ Tambah", "+ 加入"],
+  qty: ["Quantity", "Kuantiti", "数量"],
+  temp: ["Temperature", "Suhu", "温度"],
+  hot: ["Hot", "Panas", "热"],
+  iced: ["Iced", "Ais", "冰"],
+  sugar: ["Sugar level", "Tahap gula", "甜度"],
+  sugarW: ["sugar", "gula", "糖"],
+  instr: ["Instructions (optional)", "Arahan (pilihan)", "备注（可选）"],
+  instrPh: ["e.g. extra napkins", "cth. tisu tambahan", "例如：多一些纸巾"],
+  optSample: ["Sample options and prices", "Pilihan dan harga contoh", "示例选项与价格"],
+  addBag: ["Add to bag", "Tambah ke beg", "加入购物袋"],
+  added: ["Added to bag", "Ditambah ke beg", "已加入购物袋"],
+  bagT: ["Your bag", "Beg anda", "购物袋"],
+  remove: ["Remove", "Buang", "删除"],
+  subtotal: ["Subtotal", "Jumlah kecil", "小计"],
+  review: ["Check my order", "Semak pesanan", "查看订单"],
+  estT: ["Pickup estimate", "Anggaran masa ambil", "取餐预估"],
+  estN: ["Estimate only. The café will confirm on WhatsApp.", "Anggaran sahaja. Kafe akan sahkan melalui WhatsApp.", "仅为预估，店家会在 WhatsApp 确认。"],
+  min: ["min", "min", "分钟"],
+  fPlace: ["Pickup place", "Tempat ambil", "取货地点"],
+  fName: ["Your name", "Nama anda", "您的姓名"],
+  eName: ["Please enter your name.", "Sila masukkan nama anda.", "请输入您的姓名。"],
+  sumT: ["Your WhatsApp message", "Mesej WhatsApp anda", "您的 WhatsApp 消息"],
+  sumS: ["Nothing is sent by itself. The button opens WhatsApp and you press Send.", "Tiada apa dihantar sendiri. Butang ini membuka WhatsApp dan anda tekan Hantar.", "不会自动发送。按钮会打开 WhatsApp，由您按发送。"],
+  back: ["Back", "Kembali", "返回"],
+  openWa: ["Open WhatsApp", "Buka WhatsApp", "打开 WhatsApp"],
+  mapBtn: ["Open in Google Maps", "Buka di Google Maps", "在 Google 地图打开"],
+  today: ["today", "hari ini", "今天"],
+  tomorrow: ["tomorrow", "esok", "明天"],
+  closedDay: ["Closed", "Tutup", "休息"],
+  hoursN: ["Sample hours from public listings. To be confirmed by the café.", "Waktu contoh daripada senarai awam. Untuk disahkan oleh kafe.", "时间取自公开资料，需由店家确认。"],
+  stOpen: ["Open now · Closes {c}", "Buka sekarang · Tutup {c}", "营业中 · {c} 打烊"],
+  stSoon: ["Closing soon · {m} min left to order", "Hampir tutup · {m} min lagi untuk pesan", "即将打烊 · 还可下单 {m} 分钟"],
+  stClosed: ["Closed · Opens {d} {t}", "Tutup · Buka {d} {t}", "已打烊 · {d} {t} 开门"],
+  openNow: ["Open now", "Buka sekarang", "营业中"],
+  stDemo: ["Open now · demo, always open to try ordering", "Buka · demo, sentiasa buka untuk cuba pesan", "营业中 · 示范版，随时开放，可试下单"],
+  closedToast: ["Closed now", "Sudah tutup", "已打烊"],
+  credit: ["Demo by @_HSTUDIO24", "Demo oleh @_HSTUDIO24", "演示：@_HSTUDIO24"],
+  foot: ["This is a private sample made to show what a website could look like. It is not official and not connected to the café. Menu items, prices, hours and order rules are samples, and the pictures are free stock photos or AI-generated.", "Ini contoh peribadi untuk menunjukkan rupa sebuah laman web. Ia tidak rasmi dan tiada kaitan dengan kafe. Item menu, harga, waktu dan peraturan tempahan adalah contoh, dan gambar adalah foto stok percuma atau dijana AI.", "这是用于展示网站效果的私人样板，并非官方网站，与该咖啡馆无关联。菜单、价格、时间与预订规则均为示例，图片为免费图库照片或由 AI 生成。"],
+  mOrder: ["Pickup order", "Pesanan ambil sendiri", "自取订单"],
+  mRef: ["Order ref", "Rujukan", "订单编号"],
+  mName: ["Name", "Nama", "姓名"],
+  mPlace: ["Pickup place", "Tempat ambil", "取货地点"],
+  mNote: ["Note", "Nota", "备注"],
+  mConfirm: ["Please confirm this order. Thank you!", "Sila sahkan pesanan ini. Terima kasih!", "请确认此订单，谢谢！"],
+  mDemo: ["(Sample order from a demo website)", "(Pesanan contoh dari laman web demo)", "（来自演示网站的示例订单）"],
+  payT: ["Payment", "Bayaran", "付款方式"],
+  payPick: ["Pay at pickup", "Bayar semasa ambil", "取餐时付款"],
+  payQr: ["Pay by QR", "Bayar dengan QR", "扫码付款"],
+  payScan: ["Scan with your banking or e-wallet app", "Imbas dengan app bank atau e-dompet anda", "用银行或电子钱包 App 扫码"],
+  paySample: ["SAMPLE QR", "QR CONTOH", "示例二维码"],
+  payAmt: ["Amount", "Jumlah", "金额"],
+  payBank: ["Bank", "Bank", "银行"],
+  payAcc: ["Account no.", "No. akaun", "账号"],
+  payName: ["Account name", "Nama akaun", "户名"],
+  payNote: ["Sample only: this QR and account are fake and nothing is charged. A real café would show its own QR. After paying, send the receipt in the WhatsApp chat.", "Contoh sahaja: QR dan akaun ini palsu dan tiada bayaran dikenakan. Kafe sebenar akan guna QR sendiri. Selepas bayar, hantar resit dalam WhatsApp.", "仅为示例：此二维码和账号均为假的，不会扣款。真实咖啡馆会使用自己的二维码。付款后请在 WhatsApp 发送收据。"],
+  mPay: ["Payment", "Bayaran", "付款"],
+  mPayPick: ["Pay at pickup", "Bayar semasa ambil", "取餐时付款"],
+  mPayQr: ["QR transfer (sample). I will send the receipt here.", "Pindahan QR (contoh). Saya akan hantar resit di sini.", "二维码转账（示例）。我会在此发送收据。"],
+  midnight: ["midnight", "12 tengah malam", "午夜12点"],
+  closedNote: ["We're closed right now, so the menu is for looking only. You can still send a pre-order for another day.", "Kami tutup sekarang, jadi menu untuk dilihat sahaja. Anda masih boleh hantar pratempahan untuk hari lain.", "我们已打烊，菜单仅供浏览。您仍可为其他日子提交预订。"],
+  fDate: ["Pickup date", "Tarikh ambil", "取货日期"],
+  fTime: ["Pickup time", "Masa ambil", "取货时间"],
+  preHint: ["Order at least {n} day{s} ahead (sample rule).", "Tempah sekurang-kurangnya {n} hari awal (peraturan contoh).", "请至少提前 {n} 天预订（示例规则）。"],
+  preShut: ["Closed on {d}. Please choose another day.", "Tutup pada {d}. Sila pilih hari lain.", "{d}休息，请选择其他日期。"],
+  eDate: ["Please choose a pickup date from {d} onwards.", "Sila pilih tarikh ambil dari {d} dan seterusnya.", "请选择 {d} 或之后的取货日期。"],
+  mPre: ["Pre-order", "Pratempahan", "预订"],
+  mPick: ["Pickup", "Ambil", "取货"],
+  mTotal: ["Total", "Jumlah", "总计"],
+  mPayLater: ["Payment: after the café confirms.", "Bayaran: selepas kafe sahkan.", "付款：店家确认后。"],
+  boxFull: ["Your box is full", "Kotak anda sudah penuh", "盒子已装满"],
+  boxLeft: ["{n} more to choose", "{n} lagi untuk dipilih", "还可选 {n} 个"],
+  eBox: ["Please choose {n} more to fill the box.", "Sila pilih {n} lagi untuk penuhkan kotak.", "请再选 {n} 个装满盒子。"],
+  preBtn: ["Check my box order", "Semak tempahan kotak", "查看盒装订单"],
+  preNotePh: ["e.g. it's a gift, please add a card", "cth. untuk hadiah, tolong letak kad", "例如：送礼用，请附卡片"],
+  h1: ["Croissants before they're gone.", "Croissant, sebelum habis.", "可颂要趁早，​卖完就没了。"],
+  sub: ["Croissants baked daily and coffee in Kudat town. Reserve a box for tomorrow, or order one now for pickup.", "Croissant dibakar setiap hari dan kopi di pekan Kudat. Tempah sekotak untuk esok, atau pesan sekarang dan ambil.", "古达镇上每天现烤的可颂和咖啡。预留一盒明天取，或现在下单自取。"],
+  ctaSpecial: ["Reserve a box", "Tempah sekotak", "预留一盒"],
+  nSpecial: ["Box", "Kotak", "盒装"],
+  spT: ["Keep a box for me", "Simpan sekotak untuk saya", "帮我留一盒"],
+  spS: ["Tap the croissants you want, pick a time, and they're waiting for you.", "Tekan croissant yang anda mahu, pilih masa, dan ia menunggu anda.", "点选想要的可颂、选时间，到店就有。"],
+  boxOf: ["Box of {n}", "Kotak {n} biji", "{n} 个装"],
+  boxPick: ["Tap to add it", "Tekan untuk tambah", "点选加入"],
+  findT: ["Find us in Kudat", "Cari kami di Kudat", "在古达找到我们"],
+  empty: ["Only crumbs in here so far.", "Setakat ini cuma ada serdak.", "目前只有碎屑。"]
+};
+const PICKS = ITEMS.filter((i) => i.pick).sort((a, b) => a.pick - b.pick), SUGARS = [100, 75, 50, 25, 0], LI = { en: 0, bm: 1, zh: 2 }, LOC = { en: "en-GB", bm: "ms-MY", zh: "zh-CN" };
+const IMG = (n) => `img/${n}.webp`, PHOTO = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${w}&q=72`;
+const S = { lang: "en", tab: TABS[0][0], bag: [], opt: null, refs: {}, pay: "pickup", place: 0 };
+const $ = (i) => document.getElementById(i), L3 = (a) => a[LI[S.lang]], t = (k, v) => { let s = L3(T[k]); for (const a in v || {}) s = s.replace(`{${a}}`, v[a]); return s; };
+const nm = (i) => L3(i.n), item = (id) => ITEMS.find((i) => i.id === id), rm = (n) => "RM " + n.toFixed(2), esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const src = (i, w = 520) => i.img ? IMG(i.img) : PHOTO(i.ph, w), tile = (i, cls = "", w = 520) => `<div class="tile ${i.img ? "c" : "p"} ${cls}" style="background:${i.tint}"><img src="${src(i, w)}" alt="${esc(nm(i))}" loading="lazy"></div>`;
+
+/* ================= HOURS (Sabah time) ================= */
+const PREVIEW = (/[?&]preview=(open|closed|clock)\b/.exec(location.search) || [])[1] || "open",   // DEMO: always open so every feature can be tried (hours are samples); ?preview=closed shows the closed look, ?preview=clock follows the real hours. Set back to "" for a real client
+      mins = (x) => { const [h, m] = x.split(":").map(Number); return h * 60 + m; };
+function sabahNow() { const p = new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()), g = (k) => p.find((x) => x.type === k).value, iso = `${g("year")}-${g("month")}-${g("day")}`; return { iso, day: new Date(iso + "T12:00:00Z").getUTCDay(), min: +g("hour") * 60 + +g("minute") }; }
+const hoursOf = (p, d) => CONFIG.PLACES[p].hours[d];                       // null = closed that day
+function left(p = S.place) { if (PREVIEW && PREVIEW !== "clock") return PREVIEW === "open" ? 999 : 0; const n = sabahNow(), h = hoursOf(p, n.day), y = hoursOf(p, (n.day + 6) % 7); if (y && mins(y[1]) < mins(y[0]) && n.min < mins(y[1])) return mins(y[1]) - n.min; if (!h) return 0; let [o, c] = h.map(mins); if (c < o) c += 1440; return n.min >= o && n.min < c ? c - n.min : 0; }
+function nextOpen(p) { const n = sabahNow(); for (let i = 0; i < 8; i++) { const d = (n.day + i) % 7, h = hoursOf(p, d); if (h && (i || n.min < mins(h[0]))) return { i, d, h }; } return { i: 1, d: (n.day + 1) % 7, h: ["00:00", "00:00"] }; }
+const isOpen = () => left() > 0, clock = (x) => { if (x === "00:00" && T.midnight) return L3(T.midnight);   /* closing at midnight */ const m = mins(x), h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); return S.lang === "zh" ? `${h}:${mm}` : `${h % 12 || 12}:${mm} ${h < 12 ? "AM" : "PM"}`; };
+const dayName = (d, w = "long") => new Intl.DateTimeFormat(LOC[S.lang], { weekday: w, timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 4 + d)));
+const addDays = (iso, n) => new Date(Date.parse(iso + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10), dow = (iso) => new Date(iso + "T12:00:00Z").getUTCDay(), niceDate = (iso) => new Intl.DateTimeFormat(LOC[S.lang], { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+function status(p) { if (PREVIEW === "open") return { s: "open", text: t("stDemo") }; const l = left(p), n = sabahNow(), s = !l ? "closed" : l <= CONFIG.SOON_MIN ? "soon" : "open"; if (s === "closed") { const x = nextOpen(p); return { s, text: t("stClosed", { d: x.i === 0 ? t("today") : x.i === 1 ? t("tomorrow") : dayName(x.d), t: clock(x.h[0]) }) }; } return { s, text: t(s === "open" ? "stOpen" : "stSoon", { c: clock((hoursOf(p, n.day) || nextOpen(p).h)[1]), m: l }) }; }
+let wasOpen = null;
+function tick() {
+  const x = status(S.place), o = x.s !== "closed"; $("shopStatus").dataset.s = x.s; $("statusText").textContent = x.text;
+  document.querySelectorAll("[data-live]").forEach((e) => { const y = status(+e.dataset.live); e.textContent = e.dataset.short ? t(y.s === "closed" ? "closedToast" : "openNow") : y.text; e.dataset.s = y.s; });
+  document.body.classList.toggle("closed", !o); $("reviewBtn").disabled = !o; $("closedNote").textContent = $("bagClosed").textContent = t("closedNote");
+  if (wasOpen !== null && wasOpen !== o) { grid(); if (!o) { close("optModal"); if (S.sumKind === "bag") close("sumModal"); toast(t("closedToast")); } }
+  wasOpen = o;
+}
+function shut() { if (isOpen()) return false; tick(); toast(t("closedToast")); return true; }
+
+/* ================= HERO ================= */
+function hero() {
+  $("scene").style.aspectRatio = CONFIG.SCENE_RATIO;
+  $("scene").innerHTML = BACKDROP + `<div class="floor"></div>` + SCENE.map(([f, l, tp, w, z, big, fx], i) => `<div class="ly ${big ? "big" : ""}${fx ? " fx" : ""}" style="left:${l}%;top:${tp}%;width:${w}%;--z:${z}"><div class="fl" style="--t:${(4.6 + (i * 37 % 23) / 10).toFixed(1)}s;--dl:${(-(i * 13 % 31) / 10).toFixed(1)}s;--up:${-(big ? 9 : 14)}px;--r0:${big ? -.7 : i % 2 ? 4 : -4}deg;--r1:${big ? .9 : i % 2 ? -4 : 5}deg"><img src="${CONFIG.HERO + f}.webp" alt=""></div></div>`).join("");
+}
+(function parallax() { // finger, mouse, phone tilt and scroll all move the layers a little
+  const sc = $("scene"), still = matchMedia("(prefers-reduced-motion: reduce)"); let tx = 0, ty = 0, x = 0, y = 0, run = false;
+  const step = () => { x += (tx - x) * .09; y += (ty - y) * .09; sc.style.setProperty("--mx", x.toFixed(3)); sc.style.setProperty("--my", y.toFixed(3)); if (Math.abs(tx - x) + Math.abs(ty - y) > .003) requestAnimationFrame(step); else run = false; }, go = () => { if (!run && !still.matches) { run = true; requestAnimationFrame(step); } };
+  $("hero").addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; go(); }, { passive: true });
+  addEventListener("deviceorientation", (e) => { if (e.gamma == null || scrollY > innerHeight) return; tx = Math.max(-.6, Math.min(.6, e.gamma / 45)); ty = Math.max(-.6, Math.min(.6, (e.beta - 45) / 60)); go(); }, { passive: true });
+  addEventListener("scroll", () => { if (scrollY < innerHeight * 1.2) sc.style.setProperty("--sy", (-scrollY / innerHeight * 1.1).toFixed(3)); }, { passive: true });
+})();
+
+/* ================= TAP-TO-PICK SHOW ================= */
+let cur = 0;
+const two = (n) => String(n).padStart(2, "0"), gword = (c) => (c.w ? L3(c.w) : nm(c).split(/\s+/).sort((a, b) => b.length - a.length)[0]);   // big faded word: w = [EN, BM, 中文] if given, else the longest word of the name
+function deep(c) {   // the pick's strong colour; without one, a darker version of its light tint
+  if (c.deep) return c.deep; const h = (c.tint || "#C08A5A").slice(1), [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  const hue = d === 0 ? 0 : mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; let H = Math.round(hue * 60 + 360) % 360; if (H >= 38 && H <= 75) H = 30 + Math.round((H - 38) * .25);   // yellows would turn olive when dark: make them amber
+  return `hsl(${H} ${d < .08 ? 30 : 55}% 32%)`;
+}
+const arrow = (k) => `<button type="button" class="ar" data-step="${k}" aria-label="${k < 0 ? "Previous" : "Next"}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${k < 0 ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7"}"/></svg></button>`;
+function show() {
+  $("track").innerHTML = PICKS.map((c) => `<article class="sl" aria-hidden="true"><span class="gw">${esc(gword(c))}</span><div class="pic"><span class="shd"></span><div class="fl">${c.img ? `<img class="cut" src="${IMG(c.img)}" alt="" style="height:${c.h}%" />` : `<img class="plate" src="${PHOTO(c.ph, 640)}" alt="" loading="lazy" />`}</div></div></article>`).join("");
+  $("thumbs").style.setProperty("--n", PICKS.length);
+  $("thumbs").innerHTML = arrow(-1) + PICKS.map((c, i) => `<button type="button" class="th" data-dot="${i}" aria-label="${esc(nm(c))}">${c.img ? `<img src="${IMG(c.img)}" alt="" />` : `<img class="ph" src="${PHOTO(c.ph, 160)}" alt="" loading="lazy" />`}</button>`).join("") + arrow(1);
+  const mq = T.marq ? L3(T.marq) : [...PICKS.slice(0, 4).map(nm), ...CONFIG.PLACES.map((p) => L3(p.n)), t("marqEnd")].join(" ✦ ").toUpperCase() + " ✦";   // moving strip: words.marq if given, else picks + places
+  document.querySelectorAll(".marq span").forEach((e) => (e.textContent = mq));
+  goSlide(cur, false);
+}
+function goSlide(i, smooth = true) {
+  const n = PICKS.length; cur = ((i % n) + n) % n; const c = PICKS[cur];
+  [...$("track").children].forEach((s, k) => { s.classList.toggle("on", k === cur); s.classList.toggle("l", k < cur); s.classList.toggle("r", k > cur); });
+  $("thumbs").querySelectorAll(".th").forEach((b, k) => b.setAttribute("aria-current", k === cur));
+  $("picks").style.backgroundColor = deep(c); $("pnum").innerHTML = `${two(cur + 1)}<i></i>${two(n)}`;
+  const p = $("pinfo"); p.innerHTML = `<h3 class="d">${esc(nm(c))}</h3><p class="pd">${esc(L3(c.d))}</p><p class="d pp">${rm(c.price)}</p><button type="button" class="btn padd only-open" data-add="${c.id}">${t("add")}</button><p class="only-closed mt-3 font-bold">${t("closedToast")}</p>`;
+  if (smooth) { p.classList.remove("pin"); void p.offsetWidth; p.classList.add("pin"); }
+}
+
+/* ================= SMALL ORDER HELPERS ================= */
+function ref(k) { return S.refs[k] = S.refs[k] || `${CONFIG.REF}-${sabahNow().iso.slice(5).replace("-", "")}-${100 + Math.floor(Math.random() * 900)}`; }
+function err(id, m, f) { const e = $(id); e.textContent = m || ""; e.classList.toggle("hidden", !m); if (f) $(f).focus(); return !!m; }
+const pickupAt = () => L3(CONFIG.PLACES[S.place].p);
+function placeUI() { // the branch buttons (only when there is more than one branch to choose from)
+  if (!CONFIG.CHOOSE_PLACE) return; document.querySelectorAll(".places").forEach((e) => { e.classList.remove("hidden"); e.innerHTML = `<span class="lab">${t("fPlace")}</span><div class="grid grid-cols-2 gap-2" role="radiogroup">${CONFIG.PLACES.map((p, i) => `<button type="button" role="radio" aria-checked="${i === S.place}" data-place="${i}" class="pick min-h-[52px] px-3 py-2 text-left font-semibold text-[14px] leading-tight">${esc(L3(p.n))}<small class="block font-medium muted text-[12px]" data-live="${i}" data-short="1"></small></button>`).join("")}</div>`; });
+}
+/* ================= PRE-ORDER DATE AND TIME ================= */
+const preOpen = (iso) => !!hoursOf(S.place, dow(iso)), preMin = () => { let d = addDays(sabahNow().iso, CONFIG.PRE_DAYS); while (!preOpen(d)) d = addDays(d, 1); return d; }, preOk = (iso) => /^\d{4}-\d\d-\d\d$/.test(iso) && iso >= addDays(sabahNow().iso, CONFIG.PRE_DAYS) && iso <= addDays(sabahNow().iso, 90) && preOpen(iso);
+function preDates() {
+  const e = $("preDate"), v = $("preTime").value; e.min = addDays(sabahNow().iso, CONFIG.PRE_DAYS); e.max = addDays(sabahNow().iso, 90); if (!e.value) e.value = preMin();
+  const h = preOk(e.value) ? hoursOf(S.place, dow(e.value)) : null, o = []; if (h) for (let m = mins(h[0]) + 30; m <= mins(h[1]) - 30; m += 30) o.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+  $("preTime").innerHTML = o.map((x) => `<option value="${x}">${clock(x)}</option>`).join("") || `<option value="">-</option>`; $("preTime").disabled = !o.length; if (o.includes(v)) $("preTime").value = v;
+  $("preHint").textContent = h ? `${niceDate(e.value)}. ${t("preHint", { n: CONFIG.PRE_DAYS, s: CONFIG.PRE_DAYS > 1 ? "s" : "" })}` : e.value && /^\d{4}/.test(e.value) && preOpen(e.value) === false ? t("preShut", { d: dayName(dow(e.value)) }) : t("eDate", { d: niceDate(preMin()) });
+}
+function preSend(first, lines) {
+  const d = $("preDate").value, who = $("preName").value.trim(); if (first) return err("preErr", first); if (!preOk(d) || !$("preTime").value) return err("preErr", t("eDate", { d: niceDate(preMin()) }), "preDate"); if (!who) return err("preErr", t("eName"), "preName"); err("preErr");
+  summary("pre", [`*${CONFIG.NAME}: ${t("mPre")}*`, `${t("mRef")}: ${ref("pre")}`, "", `*${t("mName")}:* ${who}`, `*${t("mPick")}:* ${niceDate(d)}, ${clock($("preTime").value)}`, `*${t("mPlace")}:* ${pickupAt()}`, "", ...lines, $("preNote").value.trim() ? `${t("mNote")}: ${$("preNote").value.trim()}` : null, "", `*${t("mTotal")}: ${rm(preTotal())}*`, t("mPayLater"), t("mConfirm"), t("mDemo")]);
+}
+/* ================= BUILD A BOX ================= */
+S.box = []; S.size = BOX.sizes[BOX.start || 0];
+const preTotal = () => S.box.reduce((a, id) => a + item(id).price, 0);
+const ghost = (k) => { const i = item(BOX.flavours[k % BOX.flavours.length]); return `<button type="button" class="slot ghost" data-in="${i.id}" aria-label="${t("add")} ${esc(nm(i))}"><img class="${i.img ? "k" : "f"}" src="${src(i, 320)}" alt=""><b>+</b></button>`; };   // an empty place shows a faint idea; tapping it adds that one
+function special(fresh = -1) {
+  $("boxSizes").innerHTML = BOX.sizes.map((n) => `<button type="button" role="radio" aria-checked="${n === S.size}" data-size="${n}" class="pick flex-1 min-h-[48px] font-semibold">${t("boxOf", { n })}</button>`).join("");
+  $("tray").style.setProperty("--cols", S.size === 4 ? 2 : 3); $("tray").innerHTML = Array.from({ length: S.size }, (_, k) => { const i = item(S.box[k]); return i ? `<button type="button" class="slot ${k === fresh ? "new" : ""}" data-out="${k}" style="background:${i.tint}" aria-label="${t("remove")} ${esc(nm(i))}"><img class="${i.img ? "k" : "f"}" src="${src(i, 320)}" alt=""><em>×</em></button>` : ghost(k); }).join("");
+  const left_ = S.size - S.box.length; $("boxCount").textContent = left_ ? t("boxLeft", { n: left_ }) : t("boxFull");
+  $("flavs").innerHTML = BOX.flavours.map((id) => { const i = item(id), n = S.box.filter((x) => x === id).length; return `<button type="button" class="pick flav" data-in="${id}" aria-checked="${n > 0}">${tile(i, "", 120)}<span class="min-w-0 flex-1 text-[13.5px] font-semibold leading-tight">${esc(nm(i))}<small class="block muted font-medium mt-0.5">${rm(i.price)}${n ? ` · ×${n}` : ""}</small></span></button>`; }).join("");
+  $("preBtn").textContent = `${t("preBtn")}${S.box.length ? ` · ${rm(preTotal())}` : ""}`; preDates();
+}
+function sendPre() { const c = {}; S.box.forEach((id) => (c[id] = (c[id] || 0) + 1)); preSend(S.box.length < S.size ? t("eBox", { n: S.size - S.box.length }) : "", [`*${t("boxOf", { n: S.size })}*`, ...Object.keys(c).map((id) => `- ${c[id]}x ${nm(item(id))}: ${rm(item(id).price * c[id])}`)]); }
+
+/* ================= MENU + POPUP + BAG ================= */
+let gridFirst = true;
+function grid(anim) {
+  const a = anim || gridFirst; gridFirst = false; let k = 0;
+  $("tabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" class="tab" aria-selected="${S.tab === k}" data-tab="${k}">${L3(l)}</button>`).join("");
+  $("grid").innerHTML = ITEMS.filter((i) => i.cat === S.tab).map((i) => `<article class="card item p-2.5 flex flex-col${a ? " ci" : ""}" style="--k:${k++ % 6}">${tile(i)}<div class="px-1 pt-3 flex-1 flex flex-col"><h3 class="font-bold text-[16px] leading-[1.22] min-h-[2.44em] clamp2">${esc(nm(i))}</h3><p class="price font-bold mt-1 mb-2.5">${rm(i.price)}</p>${isOpen() ? `<button type="button" class="btn add w-full !min-h-[44px] !px-2 mt-auto" data-add="${i.id}" aria-label="${t("add")} ${esc(nm(i))}">${t("add")}</button>` : ""}</div></article>`).join("");
+}
+const unit = (l) => item(l.id).price + (l.temp === "iced" ? CONFIG.ICED_EXTRA : 0), optText = (l) => item(l.id).drink ? `${t(l.temp)}, ${l.sugar}% ${t("sugarW")}` : "", same = (a, b) => ["id", "temp", "sugar", "note"].every((k) => a[k] === b[k]), count = () => S.bag.reduce((a, l) => a + l.qty, 0), total = () => S.bag.reduce((a, l) => a + l.qty * unit(l), 0);
+function openItem(id) { if (shut()) return; const d = item(id).drink; S.opt = { id, qty: 1, temp: d ? (item(id).hot ? "hot" : "iced") : "", sugar: d ? 100 : "" }; $("optNote").value = ""; opt(); open("optModal"); }
+function opt() {
+  const o = S.opt, i = item(o.id), chip = (k, v, l) => `<button type="button" role="radio" aria-checked="${o[k] === v}" data-ok="${k}" data-ov="${v}" class="pick min-h-[44px] ${k === "sugar" ? "flex-1 min-w-[54px] px-1 text-center" : "px-4"} font-semibold">${l}</button>`;
+  $("optImg").innerHTML = tile(i, "", 240); $("optName").textContent = nm(i); $("optPrice").textContent = rm(i.price); $("optDesc").textContent = L3(i.d); $("optQty").textContent = o.qty;
+  $("optGroups").innerHTML = !i.drink ? "" : `<div><span class="lab">${t("temp")}</span><div class="flex flex-wrap gap-2" role="radiogroup">${chip("temp", "hot", t("hot"))}${chip("temp", "iced", `${t("iced")} +${rm(CONFIG.ICED_EXTRA)}`)}</div></div><div><span class="lab">${t("sugar")}</span><div class="flex flex-wrap gap-2" role="radiogroup">${SUGARS.map((s) => chip("sugar", s, s + "%")).join("")}</div></div>`;
+  $("optConfirm").textContent = `${t("addBag")} · ${rm(unit(o) * o.qty)}`;
+}
+function confirmItem() { if (shut()) return; const l = { ...S.opt, note: $("optNote").value.trim() }, e = S.bag.find((x) => same(x, l)); e ? e.qty += l.qty : S.bag.push(l); delete S.refs.bag; flyToBag(); close("optModal"); bag(); toast(t("added")); }
+let flying = 0;
+function flyToBag() {   // the item picture glides along one smooth curve into the bag button at the top, then the bag gives a little bump
+  const from = $("optImg"), pic = from && from.querySelector("img"), to = document.querySelector('header [data-do="bag"]');
+  if (window.NOFLY || !pic || !to || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(); if (!a.width || !b.width) return;
+  const z = Math.min(a.width, a.height), f = document.createElement("div"), im = pic.cloneNode(); im.removeAttribute("loading"); flying++; f.className = "fly" + (from.querySelector(".tile.p") ? " round" : ""); f.style.width = f.style.height = z + "px"; f.appendChild(im); document.body.appendChild(f);
+  const sx = a.left + a.width / 2, sy = a.top + a.height / 2, ex = b.left + b.width / 2, ey = b.top + b.height / 2, cx = sx + (ex - sx) * .1, cy = Math.min(sy, ey) - Math.max(70, Math.abs(sy - ey) * .18), end = 22 / z;
+  const ease = (u) => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2), K = [];
+  for (let k = 0; k <= 36; k++) { const u = k / 36, q = ease(u), x = (1 - q) * (1 - q) * sx + 2 * (1 - q) * q * cx + q * q * ex, y = (1 - q) * (1 - q) * sy + 2 * (1 - q) * q * cy + q * q * ey, sc = u < .18 ? 1 + .1 * Math.sin(u / .18 * Math.PI / 2) : 1.1 + (end - 1.1) * ease((u - .18) / .82);
+    K.push({ transform: `translate3d(${(x - z / 2).toFixed(1)}px,${(y - z / 2).toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${(-14 * Math.sin(u * Math.PI)).toFixed(1)}deg)`, opacity: u < .86 ? 1 : 1 - (u - .86) / .14 * .7 }); }
+  if (window.flyTrail) flyTrail(f);
+  requestAnimationFrame(() => f.animate(K, { duration: 900, easing: "linear", fill: "forwards" }).onfinish = () => { f.remove(); flying = Math.max(0, flying - 1); if (!flying) $("headerBadge").textContent = count(); to.classList.remove("bump"); void to.offsetWidth; to.classList.add("bump"); });
+}
+function bag() {
+  const n = count(); if (!flying) $("headerBadge").textContent = n; $("mBadge").textContent = n; $("mBadge").classList.toggle("hidden", !n); $("bagForm").classList.toggle("hidden", !n); $("bagFoot").classList.toggle("hidden", !n);
+  $("bagList").innerHTML = n ? S.bag.map((l, k) => `<div class="card p-3 flex gap-3">${tile(item(l.id), "w-[76px] h-[76px]", 240)}<div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><b class="leading-tight">${esc(nm(item(l.id)))}</b><b class="whitespace-nowrap">${rm(unit(l) * l.qty)}</b></div><p class="text-[13px] muted break-words">${esc(optText(l))}${l.note ? `${optText(l) ? "<br>" : ""}${t("mNote")}: ${esc(l.note)}` : ""}</p><div class="flex items-center justify-between mt-1.5"><div class="flex items-center gap-1.5"><button type="button" data-bq="${k},-1" class="w-10 h-10 rounded-full font-bold" style="background:var(--tint)" aria-label="Less">−</button><b class="w-6 text-center">${l.qty}</b><button type="button" data-bq="${k},1" class="w-10 h-10 rounded-full font-bold" style="background:var(--tint)" aria-label="More">+</button></div><button type="button" data-bx="${k}" class="min-h-[40px] px-2 text-[14px] font-semibold" style="color:var(--acctext)">${t("remove")}</button></div></div></div>`).join("") : `<div class="text-center py-8"><img src="${IMG(CONFIG.EMPTY_IMG)}" alt="" class="w-[150px] mx-auto"><p class="mt-4 font-semibold">${t("empty")}</p><button type="button" class="btn btn-main mt-4" data-do="menu">${t("ctaMenu")}</button></div>`;
+  const lo = CONFIG.PREP_BASE + CONFIG.PREP_PER_ITEM * n; $("bagEst").textContent = `${lo}-${lo + CONFIG.PREP_RANGE} ${t("min")}`; $("bagTotal").textContent = rm(total()); payUI();
+}
+const payText = () => S.pay === "qr" ? t("mPayQr") : t("mPayPick");
+function payUI() {
+  $("payPick").setAttribute("aria-checked", S.pay === "pickup"); $("payQrBtn").setAttribute("aria-checked", S.pay === "qr"); $("payQr").classList.toggle("hidden", S.pay !== "qr");
+  $("payImg").src = CONFIG.PAY.QR; $("payAmt").textContent = rm(total()); $("payBankV").textContent = CONFIG.PAY.BANK; $("payAccV").textContent = CONFIG.PAY.ACC; $("payNameV").textContent = CONFIG.PAY.NAME;
+}
+function sendBag() {
+  if (shut() || !S.bag.length) return; const who = $("custName").value.trim(); if (!who) return err("bagErr", t("eName"), "custName"); err("bagErr");
+  summary("bag", [`*${CONFIG.NAME}: ${t("mOrder")}*`, `${t("mRef")}: ${ref("bag")}`, "", `*${t("mName")}:* ${who}`, `*${t("mPlace")}:* ${pickupAt()}`, `*${t("estT")}:* ${$("bagEst").textContent}`, t("estN"), `*${t("mPay")}:* ${payText()}`, "", ...S.bag.flatMap((l) => [`- ${l.qty}x ${nm(item(l.id))}${optText(l) ? ` (${optText(l)})` : ""}: ${rm(unit(l) * l.qty)}`, l.note ? `  ${t("mNote")}: ${l.note}` : null]), "", `*${t("subtotal")}: ${rm(total())}*`, t("mConfirm"), t("mDemo")]);
+}
+function summary(kind, lines) { S.sumKind = kind; const m = lines.filter((x) => x === "" || x).join("\n"); $("sumText").textContent = m; $("sendWa").href = `${CONFIG.WA_BASE}?text=${encodeURIComponent(m)}`; open("sumModal"); }
+
+/* ================= SMALL HELPERS ================= */
+let lastF; function open(i) { lastF = document.activeElement; $(i).classList.add("open"); $(i).setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; $("toast").style.opacity = 0; }
+function close(i) { if (!$(i).classList.contains("open")) return; $(i).classList.remove("open"); $(i).setAttribute("aria-hidden", "true"); if (!document.querySelector(".modal.open")) document.body.style.overflow = ""; if (lastF && lastF.isConnected) lastF.focus({ preventScroll: true }); }
+let tt; function toast(m) { const e = $("toast"); e.textContent = m; e.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => (e.style.opacity = 0), 1900); }
+function findUI() { // one card per place, with its own hours
+  const today = sabahNow().day; $("places").innerHTML = CONFIG.PLACES.map((p, i) => `<div class="card place p-5 sm:p-6"><h3 class="d text-[23px] leading-tight">${esc(L3(p.n))}</h3><p class="live mt-2" data-live="${i}"></p><p class="mt-3 text-[15.5px] leading-relaxed">${esc(p.a)}</p><a target="_blank" rel="noopener noreferrer" class="btn btn-line mt-4 w-full" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.q}, ${p.a}`)}">${t("mapBtn")}</a><dl class="mt-4 text-[15px]">${[1, 2, 3, 4, 5, 6, 0].map((d) => { const h = hoursOf(i, d); return `<div class="flex justify-between gap-3 py-2 ${d === today ? "font-bold" : ""}" style="border-top:1px solid var(--line)"><dt>${dayName(d)}${d === today ? ` (${t("today")})` : ""}</dt><dd class="whitespace-nowrap">${h ? `${clock(h[0])} - ${clock(h[1])}` : t("closedDay")}</dd></div>`; }).join("")}</dl></div>`).join("");
+}
+function lang(l) {
+  S.lang = l; S.refs = {}; try { sessionStorage.setItem("secawan-coffee-lang", l); } catch (e) {} document.documentElement.lang = { en: "en", bm: "ms", zh: "zh-Hans" }[l];
+  document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = t(e.dataset.i))); document.querySelectorAll("[data-ph]").forEach((e) => (e.placeholder = t(e.dataset.ph))); document.querySelectorAll("#langSwitch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  findUI(); placeUI(); show(); special(); grid(); bag(); if (S.opt) opt(); tick();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button, a, .scrim"); if (!b) return; const d = b.dataset;
+  if (d.close) return close(d.close); if (d.lang) return lang(d.lang); if (d.add) return openItem(d.add); if (d.tab) { S.tab = d.tab; return grid(true); } if (d.dot) return goSlide(+d.dot); if (d.step) return goSlide((cur + +d.step + PICKS.length) % PICKS.length);
+  if (d.oq) { S.opt.qty = Math.max(1, Math.min(20, S.opt.qty + +d.oq)); return opt(); } if (d.ok) { S.opt[d.ok] = d.ok === "sugar" ? +d.ov : d.ov; return opt(); }
+  if (d.bq) { const [k, v] = d.bq.split(",").map(Number); S.bag[k].qty += v; if (S.bag[k].qty < 1) S.bag.splice(k, 1); delete S.refs.bag; return bag(); } if (d.pay) { S.pay = d.pay; return bag(); } if (d.bx) { S.bag.splice(+d.bx, 1); delete S.refs.bag; return bag(); }
+  if (d.place) { S.place = +d.place; S.refs = {}; placeUI(); special(); tick(); return; }
+  if (d.in) { if (S.box.length >= S.size) return toast(t("boxFull")); S.box.push(d.in); delete S.refs.pre; err("preErr"); return special(S.box.length - 1); } if (d.out) { S.box.splice(+d.out, 1); delete S.refs.pre; return special(); } if (d.size) { S.size = +d.size; S.box.length = Math.min(S.box.length, S.size); delete S.refs.pre; return special(); }
+  if (b.id === "preBtn") return sendPre();
+  if (d.do === "bag") { bag(); return open("bagModal"); } if (d.do === "menu") { close("bagModal"); return $("menu").scrollIntoView(); }
+  if (b.id === "optConfirm") return confirmItem(); if (b.id === "reviewBtn") return sendBag(); if (b.id === "sendWa" && S.sumKind === "bag" && shut()) e.preventDefault();
+});
+$("preDate").addEventListener("change", () => { err("preErr"); delete S.refs.pre; preDates(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") ["sumModal", "optModal", "bagModal"].some((m) => $(m).classList.contains("open") && (close(m), true)); });
+document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") { e.target.style.visibility = "hidden"; e.target.parentElement.classList.add("noimg"); } }, true);   // a picture that fails to load leaves a clean plate, not a broken icon
+(() => { const st = $("stage"), k = $("track"); let x0 = null, y0 = 0, dx = 0, mode = "", dragged = false, wx = 0, wt = 0, wq = 0;   // swipe anywhere in Our picks (finger, mouse or touchpad); arrow keys too
+  const set = (v) => { k.style.setProperty("--drag", v + "px"); k.style.setProperty("--dn", v); };
+  const down = (x, y) => { x0 = x; y0 = y; dx = 0; mode = ""; };
+  const move = (x, y) => { if (x0 === null) return false; dx = x - x0; const dy = y - y0; if (!mode && Math.abs(dx) + Math.abs(dy) > 8) { mode = Math.abs(dx) > Math.abs(dy) * .8 ? "x" : "y"; if (mode === "x") k.classList.add("drag"); } if (mode === "x") set(Math.round(dx * .85)); return mode === "x"; };
+  const up = () => { if (x0 === null) return; x0 = null; k.classList.remove("drag"); set(0); if (mode === "x") { dragged = true; setTimeout(() => (dragged = false), 80); if (Math.abs(dx) > 45) goSlide(cur + (dx < 0 ? 1 : -1)); } mode = ""; };
+  // fingers: touch events (work in every phone browser and in-app viewers); the page still scrolls up and down
+  st.addEventListener("touchstart", (e) => { if (e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY); else x0 = null; }, { passive: true });
+  st.addEventListener("touchmove", (e) => { if (move(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false });
+  st.addEventListener("touchend", up); st.addEventListener("touchcancel", up);
+  // mouse: drag
+  st.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button > 0) return; e.preventDefault(); down(e.clientX, e.clientY); });
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") move(e.clientX, e.clientY); });
+  addEventListener("pointerup", (e) => { if (e.pointerType === "mouse") up(); });
+  // touchpad: two-finger swipe sideways; one swipe = one step, even with touchpad momentum
+  st.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const n = Date.now(); if (n - wt > 220) { wx = 0; wq = 0; } wt = n; if (wq) return; wx += e.deltaX; if (Math.abs(wx) > 50) { goSlide(cur + (wx > 0 ? 1 : -1)); wq = 1; } }, { passive: false });
+  st.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);   // a swipe that starts on a small picture does not also tap it
+  k.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") goSlide(cur + 1); else if (e.key === "ArrowLeft") goSlide(cur - 1); });
+})();
+
+/* bottom bar: soft pill slides to where you are */
+const secs = ["picks", "special", "menu", "find"], nb = [...document.querySelectorAll("#mnav a, #mnav button")]; let lock = 0, nt = false;
+function setNav(s) { const k = nb.findIndex((b) => b.dataset.sec === s); nb.forEach((b, i) => b.classList.toggle("on", i === k)); if (k >= 0) $("mnavInd").style.transform = `translateX(${k * 100}%)`; $("mnavInd").style.opacity = k >= 0 ? 1 : 0; }
+function spy() { nt = false; if (Date.now() < lock) return; let c = ""; secs.forEach((s) => { if ($(s).getBoundingClientRect().top < innerHeight * .4) c = s; }); setNav(c); }
+addEventListener("scroll", () => { if (!nt) { nt = true; requestAnimationFrame(spy); } }, { passive: true }); addEventListener("scrollend", () => { lock = 0; spy(); });
+nb.forEach((b) => b.dataset.sec && b.addEventListener("click", () => { lock = Date.now() + 1200; setNav(b.dataset.sec); setTimeout(spy, 1250); }));
+
+hero(); let first = "en"; try { first = sessionStorage.getItem("secawan-coffee-lang") || "en"; } catch (e) {} lang(LI[first] === undefined ? "en" : first); spy();
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver((x) => x.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); document.querySelectorAll(".rv").forEach((e) => io.observe(e)); const gi = new IntersectionObserver((x) => x.forEach((e) => { if (e.isIntersecting) { $("grid").classList.add("go"); gi.disconnect(); } }), { rootMargin: "0px 0px -10% 0px" }); gi.observe($("grid")); } else { document.querySelectorAll(".rv").forEach((e) => e.classList.add("seen")); $("grid").classList.add("go"); }
+setInterval(tick, 10000); document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+</script>
+</body>
+</html>
