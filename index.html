@@ -326,7 +326,7 @@ const CONFIG = {
   /* the owner's order number (confirmed 30 Dec 2026) */
   WA_BASE: "https://wa.me/60189546620",
   /* Joanne's AI picture, cut into see-through pieces */
-  HERO: "img/hero/",
+  HERO: "",
   SCENE_RATIO: "1/1",
   /* Hours given by the owner, 30 Dec 2026. hours: 0 = Sunday, null = closed. Sabah time */
   PLACES: [{"n": ["Arked MARA, Kudat", "Arked MARA, Kudat", "古达 Arked MARA"], "p": ["Secawan Coffee House, Kudat", "Secawan Coffee House, Kudat", "Secawan Coffee House，Kudat"], "q": "Secawan Coffee House Kudat", "a": "Bangunan Arked MARA, Jalan OKK Haji Abdul Ghani, Kudat, Sabah", "hours": {"0": ["07:00", "20:00"], "1": ["07:00", "20:00"], "2": ["07:00", "20:00"], "3": ["07:00", "20:00"], "4": ["07:00", "20:00"], "5": ["07:00", "20:00"], "6": ["07:00", "20:00"]}}],
@@ -581,7 +581,7 @@ const T = {
   empty: ["Only crumbs in here so far.", "Setakat ini cuma ada serdak.", "目前只有碎屑。"]
 };
 let PICKS = ITEMS.filter((i) => i.pick).sort((a, b) => a.pick - b.pick); const SUGARS = [100, 75, 50, 25, 0], LI = { en: 0, bm: 1, zh: 2 }, LOC = { en: "en-GB", bm: "ms-MY", zh: "zh-CN" };
-const IMG = (n) => `img/${n}.webp`, PHOTO = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${w}&q=72`;
+const IMG = (n) => `${n}.webp`, PHOTO = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${w}&q=72`;
 const S = { lang: "en", tab: TABS[0][0], bag: [], opt: null, refs: {}, pay: "pickup", place: 0 };
 const $ = (i) => document.getElementById(i), L3 = (a) => a[LI[S.lang]], t = (k, v) => { let s = L3(T[k]); for (const a in v || {}) s = s.replace(`{${a}}`, v[a]); return s; };
 const nm = (i) => L3(i.n), item = (id) => ITEMS.find((i) => i.id === id), rm = (n) => "RM " + n.toFixed(2), esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
