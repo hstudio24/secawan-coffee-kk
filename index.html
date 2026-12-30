@@ -246,9 +246,10 @@
     <div class="wrap">
       <div class="rv max-w-[40rem]"><h2 class="d h2" data-i="spT"></h2><p class="mt-2 text-[16.5px] leading-relaxed muted" data-i="spS"></p></div>
       <div class="mt-6 grid md:grid-cols-2 gap-7 items-start">
-        <div class="rv md:sticky md:top-32 min-w-0"><div id="tray" class="tray"></div><p id="boxCount" class="mt-3 text-center font-bold" aria-live="polite"></p><button type="button" id="depGo" class="mt-3 w-full"><span class="text-left leading-tight"><small class="block font-medium" data-i="depNow"></small><b id="depGoV" class="d text-[22px]"></b></span><span class="btn btn-main !min-h-[44px] !px-4 text-[15px]" data-i="depSee"></span></button></div>
+        <div class="rv md:sticky md:top-32 min-w-0"><div id="tray" class="tray"></div><p id="boxCount" class="mt-3 text-center font-bold" aria-live="polite"></p><div class="mt-3 grid grid-cols-2 gap-2"><button type="button" data-boxadd="food" class="btn btn-line !min-h-[48px] !px-2 text-[15px]" data-i="addFood"></button><button type="button" data-boxadd="drink" class="btn btn-line !min-h-[48px] !px-2 text-[15px]" data-i="addDrink"></button></div><button type="button" id="depGo" class="mt-3 w-full"><span class="text-left leading-tight"><small class="block font-medium" data-i="depNow"></small><b id="depGoV" class="d text-[22px]"></b></span><span class="btn btn-main !min-h-[44px] !px-4 text-[15px]" data-i="depSee"></span></button></div>
         <div class="space-y-5 min-w-0">
-          <div><span class="lab" data-i="boxPick"></span><div id="flavs" class="grid grid-cols-1 gap-2"></div><p id="bakeNote" class="hidden mt-3 text-[13px] muted" data-i="bakeNote"></p></div>
+          <div id="exBox" class="hidden"><span class="lab" data-i="exT"></span><div id="exList" class="grid grid-cols-1 gap-2"></div></div>
+          <div id="flavBox"><span class="lab" data-i="boxPick"></span><div id="flavs" class="grid grid-cols-1 gap-2"></div><p id="bakeNote" class="hidden mt-3 text-[13px] muted" data-i="bakeNote"></p></div>
           <div class="places hidden"></div>
           <div id="boxForm" class="reveal"><div><div class="space-y-5 pt-1">
           <div class="grid grid-cols-2 gap-3"><div class="min-w-0"><label class="lab" for="preDate" data-i="fDate"></label><input id="preDate" type="date" class="in" /></div><div class="min-w-0"><label class="lab" for="preTime" data-i="fTime"></label><select id="preTime" class="in"></select></div></div>
@@ -277,10 +278,18 @@
 <nav id="mnav" aria-label="Quick navigation"><span id="mnavInd" aria-hidden="true"></span>
   <a href="#picks" data-sec="picks"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8Z"/></svg><span data-i="nPicks"></span></a>
   <a href="#menu" data-sec="menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.500a2.500 2.500 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span data-i="nMenu"></span></a>
-  <a href="#special" data-sec="special"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4"/><path d="M12 4v16M4 13h16"/></svg><span data-i="nSpecial"></span></a>
+  <a href="#special" data-sec="special"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4"/><path d="M12 4v16M4 13h16"/></svg><span data-i="nSpecial"></span><span id="xBadge" class="nb hidden">0</span></a>
   <button type="button" data-do="bag"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span data-i="nBag"></span><span id="mBadge" class="nb hidden">0</span></button>
   <a href="#find" data-sec="find"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span data-i="nFind"></span></a>
 </nav>
+
+<div id="addModal" class="modal" aria-hidden="true"><div class="scrim" data-close="addModal"></div><div class="sheet" style="height:92vh;height:92dvh" role="dialog" aria-modal="true" aria-labelledby="addT">
+  <div class="p-4 pb-3 flex items-center justify-between gap-3"><h2 id="addT" class="d text-[24px] leading-tight" data-i="addT"></h2><button type="button" class="x" data-close="addModal" aria-label="Close">×</button></div>
+  <div class="px-4 pb-3"><div class="relative"><svg class="absolute left-4 top-1/2 -translate-y-1/2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.700-3.700"/></svg><input id="addSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" maxlength="40" class="in !pl-12 !rounded-full" data-ph="findPh" /></div>
+    <div id="addTabs" class="mt-3 flex gap-2 overflow-x-auto p-0.5" role="tablist" style="scrollbar-width:none"></div></div>
+  <div id="addList" class="sy px-4 pb-4 flex-1 space-y-2"></div>
+  <div class="p-4" style="border-top:1px solid var(--line);padding-bottom:calc(1rem + env(safe-area-inset-bottom))"><button type="button" id="addDone" class="btn btn-main w-full text-[17px]"></button></div>
+</div></div>
 
 <div id="optModal" class="modal" aria-hidden="true"><div class="scrim" data-close="optModal"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="optName">
   <div class="p-4 flex items-center gap-3"><div id="optImg" class="w-[92px] shrink-0"></div><div class="flex-1 min-w-0"><h3 id="optName" class="d text-[22px] leading-tight"></h3><p id="optPrice" class="mt-1 font-bold"></p></div><button type="button" id="optClose" class="x self-start" data-close="optModal" aria-label="Close">×</button></div>
@@ -290,13 +299,13 @@
     <div id="optGroups" class="space-y-5"></div>
     <div><label class="lab" for="optNote" data-i="instr"></label><textarea id="optNote" class="in" rows="2" maxlength="140" data-ph="instrPh"></textarea></div>
   </div>
-  <div class="p-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))"><button type="button" id="optConfirm" class="btn btn-main w-full text-[17px]"></button></div>
+  <div class="p-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))"><button type="button" id="optConfirm" class="btn btn-main w-full text-[17px]"></button><button type="button" id="optLater" class="btn btn-line w-full mt-2 !min-h-[46px] text-[15px]" data-i="boxLater"></button></div>
 </div></div>
 
 <div id="bagModal" class="modal" aria-hidden="true"><div class="scrim" data-close="bagModal"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bagT">
   <div class="p-4 flex items-center justify-between"><h2 id="bagT" class="d text-[26px]" data-i="bagT"></h2><button type="button" class="x" data-close="bagModal" aria-label="Close">×</button></div>
   <div class="sy px-4 pb-4 flex-1 space-y-4"><div id="bagList" class="space-y-3"></div>
-    <div id="bagForm" class="hidden space-y-4"><div class="only-open rounded-2xl px-4 py-3" style="background:var(--tint)"><div class="flex items-center justify-between gap-3"><span class="font-bold text-[14.5px]" data-i="estT"></span><b id="bagEst" class="d text-[21px] whitespace-nowrap"></b></div><p class="text-[12.5px] muted" data-i="estN"></p></div>
+    <div id="bagForm" class="hidden space-y-4"><button type="button" id="toBox" class="btn btn-line w-full !min-h-[46px] !px-3 text-[14.5px]" data-i="toBox"></button><div class="only-open rounded-2xl px-4 py-3" style="background:var(--tint)"><div class="flex items-center justify-between gap-3"><span class="font-bold text-[14.5px]" data-i="estT"></span><b id="bagEst" class="d text-[21px] whitespace-nowrap"></b></div><p class="text-[12.5px] muted" data-i="estN"></p></div>
       <div class="places hidden"></div>
       <div id="payBox"><span class="lab" data-i="payT"></span><div class="flex gap-2" role="radiogroup"><button type="button" role="radio" id="payPick" data-pay="pickup" class="pick flex-1 min-h-[46px] px-3 font-semibold text-[14.5px]" data-i="payPick"></button><button type="button" role="radio" id="payQrBtn" data-pay="qr" class="pick flex-1 min-h-[46px] px-3 font-semibold text-[14.5px]" data-i="payQr"></button></div>
         <div id="payQr" class="hidden mt-3 rounded-2xl p-4 text-center" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)"><p class="text-[13px] font-bold" data-i="payScan"></p><div class="relative mx-auto mt-2" style="width:196px"><img id="payImg" alt="DuitNow QR of Secawan Coffee House" class="w-full block rounded-xl" /></div>
@@ -341,7 +350,7 @@ const CONFIG = {
   PREP_BASE: 10,
   PREP_PER_ITEM: 2,
   PREP_RANGE: 5,
-  /* deposit for a pastry box, % of the total. SAMPLE until the owner gives the amount */
+  /* deposit for the reserve box (pastries, food and drinks), % of the total. SAMPLE until the owner gives the amount */
   DEPOSIT_PCT: 50,
   REF: "SCW",
   EMPTY_IMG: "croissant",
@@ -427,11 +436,22 @@ const SCENE = [["cupl", 3, 34, 30, 9, 1], ["cupr", 67, 30, 30, 9, 1], ["cup", 32
 
 /* ================= WORDS: [EN, BM, 中文] ================= */
 const T = {
+  addFood: ["+ Add food", "+ Tambah makanan", "+ 加美食"],
+  addDrink: ["+ Add drinks", "+ Tambah minuman", "+ 加饮料"],
+  addT: ["Add to your box", "Tambah ke kotak anda", "加入您的盒子"],
+  addBox: ["Add to box", "Tambah ke kotak", "加入盒子"],
+  addedBox: ["Added to your box", "Ditambah ke kotak anda", "已加入盒子"],
+  boxLater: ["Keep it for another day", "Simpan untuk hari lain", "改天取，放入盒子"],
+  toBox: ["For another day? Move to my box", "Untuk hari lain? Pindah ke kotak saya", "改天取？移到我的盒子"],
+  movedBox: ["Moved to your box", "Dipindah ke kotak anda", "已移到盒子"],
+  exT: ["Food and drinks in your box", "Makanan dan minuman dalam kotak anda", "盒内的美食与饮料"],
+  exM: ["Food and drinks, {n}", "Makanan dan minuman, {n}", "美食与饮料，共 {n} 份"],
+  boxDone: ["Done", "Selesai", "完成"],
   paySave: ["Save the QR", "Simpan QR", "保存二维码"],
   paySaved: ["QR saved to your phone", "QR disimpan", "二维码已保存"],
   bakeNote: ["Pastry items and prices are examples, to be confirmed.", "Item dan harga pastri adalah contoh, belum disahkan.", "酥点品项与价格为示例，待确认。"],
   depSee: ["See the QR", "Lihat QR", "查看二维码"],
-  boxOne: ["1 piece in your box", "1 biji dalam kotak anda", "盒内共 1 个"],
+  boxOne: ["1 item in your box", "1 item dalam kotak anda", "盒内共 1 件"],
   daily: ["Every day", "Setiap hari", "每天"],
   gFood: ["Food", "Makanan", "美食"],
   gDrink: ["Drinks", "Minuman", "饮料"],
@@ -447,9 +467,9 @@ const T = {
   flavPick: ["Choose a flavour", "Pilih perisa", "请选择口味"],
   frm: ["From {p}", "Dari {p}", "{p} 起"],
   soon: ["Price soon", "Harga akan datang", "价格待定"],
-  boxN: ["{n} pieces in your box", "{n} biji dalam kotak anda", "盒内共 {n} 个"],
-  boxNone: ["Tap a pastry to start.", "Tekan pastri untuk mula.", "点选酥点开始。"],
-  eBoxN: ["Please choose at least 1 pastry.", "Sila pilih sekurang-kurangnya 1 pastri.", "请至少选择 1 个酥点。"],
+  boxN: ["{n} items in your box", "{n} item dalam kotak anda", "盒内共 {n} 件"],
+  boxNone: ["Tap + to start your box.", "Tekan + untuk mula.", "点 + 开始装盒。"],
+  eBoxN: ["Please add at least 1 item to the box.", "Sila tambah sekurang-kurangnya 1 item.", "请至少加入 1 件。"],
   boxM: ["Pastry box, {n} pcs", "Kotak pastri, {n} biji", "酥点盒，共 {n} 个"],
   more: ["more", "lagi", "更多"],
   less: ["less", "kurang", "减少"],
@@ -504,7 +524,7 @@ const T = {
   picksS: ["Swipe to see more", "Leret untuk lihat lagi", "左右滑动查看更多"],
   marqEnd: ["Order ahead, pick up", "Tempah dulu, ambil sendiri", "提前下单，到店自取"],
   menuT: ["Menu", "Menu", "菜单"],
-  menuS: ["Order ahead and pick up today. Pictures are for illustration.", "Pesan dulu, ambil hari ini. Gambar untuk ilustrasi sahaja.", "提前下单，今日自取。图片仅供参考。"],
+  menuS: ["Pick up today, or keep it for another day. Pictures are for illustration.", "Ambil hari ini, atau simpan untuk hari lain. Gambar untuk ilustrasi sahaja.", "今日自取，或预留改天取。图片仅供参考。"],
   add: ["+ Add", "+ Tambah", "+ 加入"],
   qty: ["Quantity", "Kuantiti", "数量"],
   hot: ["Hot", "Panas", "热"],
@@ -558,7 +578,7 @@ const T = {
   mPayPick: ["Pay at pickup", "Bayar semasa ambil", "取餐时付款"],
   mPayQr: ["DuitNow QR. I will send the receipt here.", "DuitNow QR. Saya akan hantar resit di sini.", "DuitNow 二维码。我会在此发送收据。"],
   midnight: ["midnight", "12 tengah malam", "午夜12点"],
-  closedNote: ["We're closed right now, so the menu is for looking only. You can still send a pre-order for another day.", "Kami tutup sekarang, jadi menu untuk dilihat sahaja. Anda masih boleh hantar pratempahan untuk hari lain.", "我们已打烊，菜单仅供浏览。您仍可为其他日子提交预订。"],
+  closedNote: ["We're closed right now, but you can still reserve a box for another day.", "Kami tutup sekarang, tetapi anda masih boleh tempah kotak untuk hari lain.", "我们已打烊，但您仍可预留一盒，改天来取。"],
   fDate: ["Pickup date", "Tarikh ambil", "取货日期"],
   fTime: ["Pickup time", "Masa ambil", "取货时间"],
   preHint: ["Order at least {n} day{s} ahead.", "Tempah sekurang-kurangnya {n} hari awal.", "请至少提前 {n} 天预订。"],
@@ -570,11 +590,11 @@ const T = {
   preBtn: ["Check my box order", "Semak tempahan kotak", "查看盒装订单"],
   preNotePh: ["e.g. it's a gift, please add a card", "cth. untuk hadiah, tolong letak kad", "例如：送礼用，请附卡片"],
   h1: ["Artisan coffee & pâtisserie, in Kudat.", "Kopi artisan & pâtisserie, di Kudat.", "古达的​手作咖啡​与法式酥点。"],
-  sub: ["“Bukan kau mengantuk itu, belum minum kopi!” Order your coffee ahead and pick it up, or reserve a box of pastries for another day.", "“Bukan kau mengantuk itu, belum minum kopi!” Pesan kopi dulu dan ambil sendiri, atau tempah sekotak pastri untuk hari lain.", "“Bukan kau mengantuk itu, belum minum kopi!”你不是困，只是还没喝咖啡。提前下单到店自取，或预留一盒酥点改天取。"],
+  sub: ["“Bukan kau mengantuk itu, belum minum kopi!” Order your coffee ahead and pick it up, or reserve a box of pastries, food and drinks for another day.", "“Bukan kau mengantuk itu, belum minum kopi!” Pesan kopi dulu dan ambil sendiri, atau tempah sekotak pastri, makanan dan minuman untuk hari lain.", "“Bukan kau mengantuk itu, belum minum kopi!”你不是困，只是还没喝咖啡。提前下单到店自取，或预留一盒酥点、美食和饮料改天取。"],
   ctaSpecial: ["Reserve a box", "Tempah sekotak", "预留一盒"],
   nSpecial: ["Box", "Kotak", "盒装"],
   spT: ["Keep a box for me", "Simpan sekotak untuk saya", "帮我留一盒"],
-  spS: ["Pick your pastries, choose a day, and we keep them for you.", "Pilih pastri, pilih hari, dan kami simpan untuk anda.", "选好酥点和日期，我们为您保留。"],
+  spS: ["Pick pastries, food and drinks, choose a day, and we keep them for you.", "Pilih pastri, makanan dan minuman, pilih hari, dan kami simpan untuk anda.", "选好酥点、美食、饮料和日期，我们为您保留。"],
   boxPick: ["Choose your pastries", "Pilih pastri anda", "选择酥点"],
   findT: ["Find us in Kudat", "Cari kami di Kudat", "在古达找到我们"],
   empty: ["Only crumbs in here so far.", "Setakat ini cuma ada serdak.", "目前只有碎屑。"]
@@ -607,7 +627,7 @@ function tick() {
   const x = status(S.place), o = x.s !== "closed"; $("shopStatus").dataset.s = x.s; $("statusText").textContent = x.text;
   document.querySelectorAll("[data-live]").forEach((e) => { const y = status(+e.dataset.live); e.textContent = e.dataset.short ? t(y.s === "closed" ? "closedToast" : "openNow") : y.text; e.dataset.s = y.s; });
   document.body.classList.toggle("closed", !o); $("reviewBtn").disabled = !o; $("closedNote").textContent = $("bagClosed").textContent = t("closedNote");
-  if (wasOpen !== null && wasOpen !== o) { grid(); if (!o) { close("optModal"); if (S.sumKind === "bag") close("sumModal"); toast(t("closedToast")); } }
+  if (wasOpen !== null && wasOpen !== o) { grid(); if (!o) { if (S.optTo !== "box") close("optModal"); if (S.sumKind === "bag") close("sumModal"); toast(t("closedToast")); } }
   wasOpen = o;
 }
 function shut() { if (isOpen()) return false; tick(); toast(t("closedToast")); return true; }
@@ -631,7 +651,7 @@ function loyUI(k) {   // k: "bag" or "pre" (box pre-order); both share the same 
   $("loyText" + x).textContent = !r ? t("loyStart") : can ? t("loyFull", { n }) : t("loyHave", { a, n, b: n - a }); $("loyPick" + x).classList.toggle("hidden", !can);
   document.querySelectorAll(`[data-rk="${k}"]`).forEach((b) => { b.setAttribute("aria-pressed", b.dataset.rew === w); b.setAttribute("aria-checked", b.dataset.rew === w); b.innerHTML = b.dataset.rew === "off" ? `-${LY.OFF_PCT}%<small class="block muted font-medium">-${rm(Math.round(loySum(k) * LY.OFF_PCT) / 100)}</small>` : `${t("loyFree")}<small class="block muted font-medium">${esc(loyFav())}</small>`; });
   $("loyRow" + x).classList.toggle("hidden", !w); $("loySub" + x).textContent = rm(loySum(k)); $("loyLab" + x).textContent = w === "free" ? `${t("loyFree")}: ${loyFav()}` : `${t("loyDisc")} (${LY.OFF_PCT}%)`; $("loyOff" + x).textContent = w === "free" ? "×1" : `-${rm(loyOff(k))}`;
-  if (k === "pre") { depUI(); $("loyDue").textContent = rm(due(k)); $("preBtn").textContent = `${t("preBtn")}${S.box.length ? ` · ${rm(due(k))}` : ""}`; } else { $("totLab").textContent = t(w ? "mDue" : "subtotal"); $("bagTotal").textContent = $("payAmt").textContent = rm(due(k)); }
+  if (k === "pre") { depUI(); $("loyDue").textContent = rm(due(k)); $("preBtn").textContent = `${t("preBtn")}${boxAll() ? ` · ${rm(due(k))}` : ""}`; } else { $("totLab").textContent = t(w ? "mDue" : "subtotal"); $("bagTotal").textContent = $("payAmt").textContent = rm(due(k)); }
 }
 const loyAll = () => { loyUI("bag"); if ($("prePhone")) loyUI("pre"); };
 function loyLines(k) {   // extra lines for the WhatsApp message; a reward lists the old orders so the owner can search them in the chat
@@ -644,7 +664,7 @@ function loyStamp(k) {   // runs when the customer opens WhatsApp with the order
   const id = loyId(), r = loyRec(), iso = sabahNow().iso; if (!r) return; const f = { ...r.f }, o = [...(r.o || [])];
   if (S.rew[k] && loyCan(k)) { if (r.n >= LY.EVERY) { S.rewUsed = { k, id, ref: ref(k) }; LS.c[id] = { n: 0, day: iso, at: Date.now(), f, o: [] }; } }
   else if (loyToday(r)) { if (o.length && r.n) o[o.length - 1] = [ref(k), iso]; LS.c[id] = { ...r, o }; }   // the same order again: no new stamp, keep the newest order ref
-  else if (r.n < LY.EVERY) { if (k === "bag") S.bag.forEach((l) => { if (item(l.id).drink) { const d = l.id + "|" + l.temp; f[d] = (f[d] || 0) + l.qty; } }); LS.c[id] = { n: r.n + 1, day: iso, at: Date.now(), f, o: [...o, [ref(k), iso]] }; }
+  else if (r.n < LY.EVERY) { (k === "bag" ? S.bag : S.ex).forEach((l) => { if (item(l.id).drink) { const d = l.id + "|" + l.temp; f[d] = (f[d] || 0) + l.qty; } }); LS.c[id] = { n: r.n + 1, day: iso, at: Date.now(), f, o: [...o, [ref(k), iso]] }; }
   LS.phone = loyTel(k).value.trim(); LS.name = $(k === "pre" ? "preName" : "custName").value.trim(); loySave(); setTimeout(loyAll, 50);
 }
 [["custPhone", "custName"], ["prePhone", "preName"]].forEach(([p, w], i, all) => { const e = $(p); if (!e) return; e.value = LS.phone || ""; $(w).value = LS.name || ""; e.addEventListener("input", () => { const o = $(all[1 - i][0]); if (o) o.value = e.value; loyAll(); }); });   // one phone number for both forms
@@ -685,7 +705,7 @@ function goSlide(i, smooth = true) {
   [...$("track").children].forEach((s, k) => { s.classList.toggle("on", k === cur); s.classList.toggle("l", k < cur); s.classList.toggle("r", k > cur); });
   $("thumbs").querySelectorAll(".th").forEach((b, k) => b.setAttribute("aria-current", k === cur));
   $("picks").style.backgroundColor = deep(c); $("pnum").innerHTML = `${two(cur + 1)}<i><b></b></i>${two(n)}`;
-  const p = $("pinfo"); p.innerHTML = `<h3 class="d">${esc(nm(c))}</h3><p class="pd">${esc(L3(c.d))}</p><p class="d pp">${priceT(c)}</p>${c.sold ? `<p class="mt-3 font-bold">${t("soldOut")}</p>` : `<button type="button" class="btn padd only-open" data-add="${c.id}">${t("add")}</button>`}<p class="only-closed mt-3 font-bold">${t("closedToast")}</p>`;
+  const p = $("pinfo"); p.innerHTML = `<h3 class="d">${esc(nm(c))}</h3><p class="pd">${esc(L3(c.d))}</p><p class="d pp">${priceT(c)}</p>${c.sold ? `<p class="mt-3 font-bold">${t("soldOut")}</p>` : `<button type="button" class="btn padd" data-add="${c.id}">${t("add")}</button>`}`;
   if (smooth) { p.classList.remove("pin"); void p.offsetWidth; p.classList.add("pin"); }
 }
 
@@ -709,27 +729,45 @@ function preSend(first, lines) {
   summary("pre", [`*${CONFIG.NAME}: ${t("mPre")}*`, `${t("mRef")}: ${ref("pre")}`, "", `*${t("mName")}:* ${who}`, ...loyLines("pre"), `*${t("mPick")}:* ${niceDate(d)}, ${clock($("preTime").value)}`, `*${t("mPlace")}:* ${pickupAt()}`, "", ...lines, $("preNote").value.trim() ? `${t("mNote")}: ${$("preNote").value.trim()}` : null, "", ...loyTotal("pre"), `*${t("mDep")} (${CONFIG.DEPOSIT_PCT}%): ${rm(deposit())}*`, `${t("depBal")}: ${rm(balance())}`, t("mDepR"), t("mConfirm")]);
 }
 /* ================= BUILD A BOX ================= */
-S.box = []; const BOX_MAX = 300, boxCountOf = (id) => S.box.filter((x) => x === id).length;
+S.box = []; S.ex = []; S.optTo = "bag"; S.add = { g: "drink", cat: "", q: "" };   // box = pastry ids, ex = food and drinks in the same box (lines like in the bag)
+const exN = () => S.ex.reduce((a, l) => a + l.qty, 0), boxAll = () => S.box.length + exN(), exTotal = () => S.ex.reduce((a, l) => a + l.qty * unit(l), 0);
+function addToBox(l) { if (BOX.flavours.includes(l.id) && !l.note) S.box.push(...Array(Math.max(0, Math.min(l.qty, BOX_MAX - S.box.length))).fill(l.id)); else { const e = S.ex.find((x) => same(x, l)); e ? (e.qty = Math.min(200, e.qty + l.qty)) : S.ex.push(l); } delete S.refs.pre; err("preErr"); }
+function exQty(k, v) { const l = S.ex[k]; if (!l) return; l.qty = Math.min(200, l.qty + v); if (l.qty < 1) S.ex.splice(k, 1); delete S.refs.pre; err("preErr"); special(); }
+function bagToBox() { S.bag.forEach((l) => addToBox({ ...l })); S.bag = []; delete S.refs.bag; bag(); special(); close("bagModal"); $("special").scrollIntoView(); toast(t("movedBox")); }
+/* the list behind "+ Add food" and "+ Add drinks": categories, search, and the same popup as the menu */
+function addUI() {
+  const A = S.add, cats = liveTabs().filter(([k]) => groupOf(k) === A.g), found = searched(A.q); if (!cats.some(([k]) => k === A.cat)) A.cat = cats.length ? cats[0][0] : ""; const L = found || ITEMS.filter((i) => i.cat === A.cat), sx = $("addTabs").scrollLeft;
+  $("addTabs").classList.toggle("hidden", !!found || cats.length < 2); $("addTabs").innerHTML = cats.map(([k, l]) => `<button type="button" role="tab" class="tab" aria-selected="${A.cat === k}" data-addcat="${k}">${esc(L3(l))}</button>`).join(""); $("addTabs").scrollLeft = sx;
+  $("addList").innerHTML = L.map((i) => `<div class="pick flav !gap-3">${tile(i, i.sold ? "sold" : "", 120)}<span class="min-w-0 flex-1 text-[14.5px] font-semibold leading-tight">${esc(nm(i))}<small class="block muted font-medium mt-0.5">${i.price == null ? "" : priceT(i)}</small></span>${canBuy(i) ? `<button type="button" class="plus" data-addx="${i.id}" aria-label="${t("add")} ${esc(nm(i))}">${t("add")}</button>` : `<span class="text-[13px] muted font-semibold pr-1 text-right">${t(i.sold ? "soldOut" : "soon")}</span>`}</div>`).join("") || `<p class="py-6 text-center muted">${t("find0", { q: A.q.trim() })}</p>`;
+  $("addDone").textContent = t("boxDone") + (boxAll() ? ` · ${rm(due("pre"))}` : "");
+}
+const BOX_MAX = 300, boxCountOf = (id) => S.box.filter((x) => x === id).length;
 function setBox(id, n) { const k = S.box.indexOf(id), others = S.box.filter((x) => x !== id), v = Math.max(0, Math.min(BOX_MAX - others.length, Math.round(+n) || 0)); S.box = k < 0 ? [...S.box, ...Array(v).fill(id)] : [...S.box.slice(0, k).filter((x) => x !== id), ...Array(v).fill(id), ...S.box.slice(k).filter((x) => x !== id)]; delete S.refs.pre; err("preErr"); special(); }
 const deposit = () => Math.round(due("pre") * CONFIG.DEPOSIT_PCT) / 100, balance = () => Math.round((due("pre") - deposit()) * 100) / 100;
-function depUI() { $("depBox").classList.toggle("hidden", !S.box.length); $("depGo").classList.toggle("off", !S.box.length); $("depGoV").textContent = rm(deposit()); $("depLab").textContent = t("depT", { p: CONFIG.DEPOSIT_PCT }); $("depNowV").textContent = rm(deposit()); $("depBalV").textContent = rm(balance()); $("depImg").src = CONFIG.PAY.QR; $("depAcc").textContent = CONFIG.PAY.NAME; }
-const preTotal = () => S.box.reduce((a, id) => a + item(id).price, 0);
-const ghost = (k) => { if (!BOX.flavours.length) return `<span class="slot ghost"></span>`; const i = item(BOX.flavours[k % BOX.flavours.length]); return `<button type="button" class="slot ghost" data-in="${i.id}" aria-label="${t("add")} ${esc(nm(i))}"><img class="${i.img ? "k" : "f"}" src="${src(i, 320)}" alt=""><b>+</b></button>`; };   // an empty place shows a faint idea; tapping it adds that one
+function depUI() { $("depBox").classList.toggle("hidden", !boxAll()); $("depGo").classList.toggle("off", !boxAll()); $("depGoV").textContent = rm(deposit()); $("depLab").textContent = t("depT", { p: CONFIG.DEPOSIT_PCT }); $("depNowV").textContent = rm(deposit()); $("depBalV").textContent = rm(balance()); $("depImg").src = CONFIG.PAY.QR; $("depAcc").textContent = CONFIG.PAY.NAME; }
+const preTotal = () => S.box.reduce((a, id) => a + item(id).price, 0) + exTotal();
+const hint = (g, n = 0) => { const L = [...new Set([...PICKS, ...ITEMS])].filter((i) => groupOf(i.cat) === g && canBuy(i) && i.img); return L[n % (L.length || 1)]; };   // a different one in every place
+const ghost = (k, last) => {   // an empty place shows a faint idea; tapping it adds that pastry, or opens the list of drinks or food (the last two places)
+  const F = BOX.flavours, more = ["drink", "food"].filter((g) => hint(g)), g = k > last - more.length ? more[last - k] : F.length ? "" : more[k % (more.length || 1)], i = g ? hint(g, k) : item(F[k % F.length]); if (!i) return `<span class="slot ghost"></span>`;
+  return `<button type="button" class="slot ghost" ${g ? `data-boxadd="${g}"` : `data-in="${i.id}"`} aria-label="${g ? t(g === "food" ? "addFood" : "addDrink") : `${t("add")} ${esc(nm(i))}`}"><img class="${i.img ? "k" : "f"}" src="${src(i, 320)}" alt=""><b>+</b></button>`; };
 function special(fresh = -1) {
-  const N = S.box.length, big = N > 11, cells = big ? 12 : Math.max(6, Math.ceil((N + 1) / 3) * 3);   // the tray grows; from 12 pieces the last place shows "+ more"
-  $("tray").style.setProperty("--cols", 3); $("tray").innerHTML = Array.from({ length: cells }, (_, k) => { if (big && k === 11) return `<span class="slot"><b class="d text-[24px]">+${N - 11}</b></span>`; const i = item(S.box[k]); return i ? `<button type="button" class="slot ${k === fresh ? "new" : ""}" data-out="${k}" style="background:${i.tint}" aria-label="${t("remove")} ${esc(nm(i))}"><img class="${i.img ? "k" : "f"}" src="${src(i, 320)}" alt=""><em>×</em></button>` : ghost(k); }).join("");
+  const P = [...S.box.map((id, k) => [id, `data-out="${k}"`]), ...S.ex.flatMap((l, k) => Array(l.qty).fill([l.id, `data-xout="${k}"`]))], N = P.length, big = N > 11, cells = big ? 12 : Math.max(6, Math.ceil((N + 1) / 3) * 3);   // the tray grows; from 12 pieces the last place shows "+ more"
+  $("tray").style.setProperty("--cols", 3); $("tray").innerHTML = Array.from({ length: cells }, (_, k) => { if (big && k === 11) return `<span class="slot"><b class="d text-[24px]">+${N - 11}</b></span>`; if (k >= N) return ghost(k, cells - 1); const [id, out] = P[k], i = item(id); return `<button type="button" class="slot ${k === fresh ? "new" : ""}" ${out} style="background:${i.tint}" aria-label="${t("remove")} ${esc(nm(i))}"><img class="${i.img ? "k" : "f"}" src="${src(i, 320)}" alt=""><em>×</em></button>`; }).join("");
+  $("xBadge").textContent = N; $("xBadge").classList.toggle("hidden", !N); $("flavBox").classList.toggle("hidden", !BOX.flavours.length); $("exBox").classList.toggle("hidden", !S.ex.length); document.querySelectorAll('#special [data-i][data-boxadd]').forEach((e) => (e.disabled = !liveTabs().some(([k]) => groupOf(k) === e.dataset.boxadd)));
+  $("exList").innerHTML = S.ex.map((l, k) => { const i = item(l.id), x = optText(l), b = (v, s, w) => `<button type="button" data-xq="${k},${v}" class="w-11 h-11 rounded-full text-xl font-bold shrink-0" style="background:var(--tint)" aria-label="${esc(nm(i))}: ${w}">${s}</button>`; return `<div class="pick flav !gap-2" aria-checked="true">${tile(i, "", 120)}<span class="min-w-0 flex-1 text-[13.5px] font-semibold leading-tight">${esc(nm(i))}<small class="block muted font-medium mt-0.5 break-words">${[x && esc(x), l.note && `${t("mNote")}: ${esc(l.note)}`].filter(Boolean).join("<br>")}${x || l.note ? "<br>" : ""}${rm(unit(l) * l.qty)}</small></span><span class="flex items-center gap-0.5">${b(-1, "−", t("less"))}<b class="w-6 text-center">${l.qty}</b>${b(1, "+", t("more"))}</span></div>`; }).join("");
   $("boxForm").classList.toggle("on", !!N); $("bakeNote").classList.toggle("hidden", !BOX.flavours.some((id) => /^sample/i.test(item(id).d[0]))); $("boxCount").textContent = N ? t(N === 1 ? "boxOne" : "boxN", { n: N }) : t("boxNone");
   $("flavs").innerHTML = BOX.flavours.map((id) => { const i = item(id), n = boxCountOf(id), b = (v, s, l) => `<button type="button" data-bn="${id},${v}" class="w-11 h-11 rounded-full text-xl font-bold shrink-0" style="background:var(--tint)" aria-label="${esc(nm(i))}: ${l}">${s}</button>`; return `<div class="pick flav !gap-2" aria-checked="${n > 0}">${tile(i, "", 120)}<span class="min-w-0 flex-1 text-[13.5px] font-semibold leading-tight">${esc(nm(i))}<small class="block muted font-medium mt-0.5">${rm(i.price)}</small></span>${n ? `<span class="stepin">${b(-1, "−", t("less"))}<input type="number" inputmode="numeric" min="0" max="${BOX_MAX}" value="${n}" data-bnum="${id}" aria-label="${esc(nm(i))}" class="boxn">${b(1, "+", t("more"))}</span>` : `<button type="button" class="plus" data-bn="${id},1" aria-label="${t("add")} ${esc(nm(i))}">${t("add")}</button>`}</div>`; }).join("");
-  $("preBtn").disabled = !BOX.flavours.length; $("special").classList.toggle("hidden", !BOX.flavours.length); $("preBtn").textContent = `${t("preBtn")}${S.box.length ? ` · ${rm(preTotal())}` : ""}`; loyUI("pre"); preDates(); saveBag();
+  $("preBtn").disabled = !N; $("special").classList.toggle("hidden", !ITEMS.some(canBuy));  loyUI("pre"); preDates(); saveBag();
 }
-function sendPre() { const c = {}; S.box.forEach((id) => (c[id] = (c[id] || 0) + 1)); preSend(S.box.length ? "" : t("eBoxN"), [`*${t("boxM", { n: S.box.length })}*`, ...Object.keys(c).map((id) => `- ${c[id]}x ${nm(item(id))}: ${rm(item(id).price * c[id])}`)]); }
+const lineText = (l) => [`- ${l.qty}x ${nm(item(l.id))}${optText(l) ? ` (${optText(l)})` : ""}: ${rm(unit(l) * l.qty)}`, l.note ? `  ${t("mNote")}: ${l.note}` : null];
+function sendPre() { const c = {}; S.box.forEach((id) => (c[id] = (c[id] || 0) + 1)); preSend(boxAll() ? "" : t("eBoxN"), [...(S.box.length ? [`*${t("boxM", { n: S.box.length })}*`, ...Object.keys(c).map((id) => `- ${c[id]}x ${nm(item(id))}: ${rm(item(id).price * c[id])}`)] : []), S.box.length && S.ex.length ? "" : null, ...(S.ex.length ? [`*${t("exM", { n: exN() })}*`, ...S.ex.flatMap(lineText)] : [])]); }
 
 /* ================= MENU + POPUP + BAG ================= */
 /* search: item name, description and category in all 3 languages; small typing mistakes are fine */
 S.q = ""; const plain = (x) => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), wordsOf = (x) => plain(x).split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);
 function near(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, k = 0, e = 0; while (i < a.length && k < b.length) { if (a[i] === b[k]) { i++; k++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (a.length < b.length) k++; else { i++; k++; } } return e + (a.length - i) + (b.length - k) <= 1; }
 const hay = (i) => plain([...i.n, ...i.d, ...(TABS.find((x) => x[0] === i.cat) || [0, []])[1]].join(" "));
-function searched() { const q = wordsOf(S.q); if (!q.length) return null; const hit = (loose) => ITEMS.filter((i) => { const h = hay(i), w = loose ? wordsOf(h) : 0; return q.every((x) => h.includes(x) || (loose && x.length > 3 && w.some((y) => near(x, y) || near(x, y.slice(0, x.length))))); }); const a = hit(false), r = a.length ? a : hit(true), rank = (i) => (q.every((x) => plain(nm(i)).includes(x)) ? 0 : q.every((x) => plain(i.n.join(" ")).includes(x)) ? 1 : 2); return r.sort((x, y) => rank(x) - rank(y)); }
+function searched(text = S.q) { const q = wordsOf(text); if (!q.length) return null; const hit = (loose) => ITEMS.filter((i) => { const h = hay(i), w = loose ? wordsOf(h) : 0; return q.every((x) => h.includes(x) || (loose && x.length > 3 && w.some((y) => near(x, y) || near(x, y.slice(0, x.length))))); }); const a = hit(false), r = a.length ? a : hit(true), rank = (i) => (q.every((x) => plain(nm(i)).includes(x)) ? 0 : q.every((x) => plain(i.n.join(" ")).includes(x)) ? 1 : 2); return r.sort((x, y) => rank(x) - rank(y)); }
 const GROUPS = [["food", "gFood"], ["drink", "gDrink"], ["bake", "gBake"]], groupOf = (k) => ({ asean: "food", west: "food", bake: "bake" })[k] || (ITEMS.some((i) => i.cat === k && i.drink) ? "drink" : "food"), liveTabs = () => TABS.filter(([k]) => ITEMS.some((i) => i.cat === k));   // a new category in the sheet joins Drinks or Food by itself
 let gridFirst = true;
 function grid(anim) {
@@ -737,18 +775,18 @@ function grid(anim) {
   const found = searched(), all = liveTabs(), here = groupOf(S.tab), gs = GROUPS.filter(([g]) => all.some(([k]) => groupOf(k) === g)), mine = all.filter(([k]) => groupOf(k) === here), sx = $("tabs").scrollLeft;
   $("groups").style.setProperty("--gn", gs.length); $("groups").style.setProperty("--g", Math.max(0, gs.findIndex(([g]) => g === here))); $("groups").classList.toggle("none", !!found); if ($("groups").dataset.k !== S.lang + gs.length) { $("groups").dataset.k = S.lang + gs.length; $("groups").innerHTML = gs.map(([g, w]) => `<button type="button" role="tab" data-group="${g}">${t(w)}</button>`).join(""); } $("groups").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", !found && b.dataset.group === here));
   $("tabs").classList.toggle("hidden", !!found || mine.length < 2); $("tabs").innerHTML = mine.map(([k, l]) => `<button type="button" role="tab" class="tab" aria-selected="${S.tab === k}" data-tab="${k}">${esc(L3(l))}</button>`).join(""); $("tabs").scrollLeft = sx; $("searchX").classList.toggle("hidden", !S.q); $("searchN").classList.toggle("hidden", !found); if (found) $("searchN").textContent = t(found.length ? "findN" : "find0", { n: found.length, q: S.q.trim() });
-  $("grid").innerHTML = (found || ITEMS.filter((i) => i.cat === S.tab)).map((i) => `<article class="card item p-2.5 flex flex-col${a ? " ci" : ""}" style="--k:${k++ % 6}">${tile(i, i.sold ? "sold" : "")}<div class="px-1 pt-3 flex-1 flex flex-col"><h3 class="font-bold text-[16px] leading-[1.22] min-h-[2.44em] clamp2">${esc(nm(i))}</h3><p class="price font-bold mt-1 mb-2.5">${i.price == null ? "" : priceT(i)}</p>${i.sold ? `<p class="soldtag mt-auto">${t("soldOut")}</p>` : i.price == null ? `<p class="soldtag mt-auto">${t("soon")}</p>` : isOpen() ? `<button type="button" class="btn add w-full !min-h-[44px] !px-2 mt-auto" data-add="${i.id}" aria-label="${t("add")} ${esc(nm(i))}">${t("add")}</button>` : ""}</div></article>`).join("");
+  $("grid").innerHTML = (found || ITEMS.filter((i) => i.cat === S.tab)).map((i) => `<article class="card item p-2.5 flex flex-col${a ? " ci" : ""}" style="--k:${k++ % 6}">${tile(i, i.sold ? "sold" : "")}<div class="px-1 pt-3 flex-1 flex flex-col"><h3 class="font-bold text-[16px] leading-[1.22] min-h-[2.44em] clamp2">${esc(nm(i))}</h3><p class="price font-bold mt-1 mb-2.5">${i.price == null ? "" : priceT(i)}</p>${i.sold ? `<p class="soldtag mt-auto">${t("soldOut")}</p>` : i.price == null ? `<p class="soldtag mt-auto">${t("soon")}</p>` : `<button type="button" class="btn add w-full !min-h-[44px] !px-2 mt-auto" data-add="${i.id}" aria-label="${t("add")} ${esc(nm(i))}">${t("add")}</button>`}</div></article>`).join("");
 }
 const unit = (l) => { const i = item(l.id); return i.v ? i.v[l.temp] : i.price; }, optText = (l) => { const i = item(l.id); return [vt(i, l.temp), l.fl ? flT(l.fl) : "", i.drink ? `${l.sugar}% ${t("sugarW")}` : ""].filter(Boolean).join(", "); }, same = (a, b) => ["id", "temp", "fl", "sugar", "note"].every((k) => a[k] === b[k]), count = () => S.bag.reduce((a, l) => a + l.qty, 0), total = () => S.bag.reduce((a, l) => a + l.qty * unit(l), 0);
-function openItem(id) { if (shut()) return; const i = item(id); if (!canBuy(i)) return toast(t(i && !i.sold ? "soon" : "soldOut")); S.opt = { id, qty: 1, temp: vkeys(i)[0] || "", fl: "", sugar: i.drink ? 100 : "" }; $("optNote").value = ""; opt(); open("optModal"); }
+function openItem(id, to = "bag") { S.optTo = isOpen() ? to : "box"; const i = item(id); if (!canBuy(i)) return toast(t(i && !i.sold ? "soon" : "soldOut")); S.opt = { id, qty: 1, temp: vkeys(i)[0] || "", fl: "", sugar: i.drink ? 100 : "" }; $("optNote").value = ""; opt(); open("optModal"); }
 function opt() {
   const o = S.opt, i = item(o.id), chip = (k, v, l) => `<button type="button" role="radio" aria-checked="${o[k] === v || (k === "fl" && esc(o.fl) === v)}" data-ok="${k}" data-ov="${v}" class="pick min-h-[44px] py-1.5 leading-tight ${k === "sugar" ? "flex-1 min-w-[54px] px-1 text-center" : "px-4"} font-semibold">${l}</button>`;
   $("optImg").innerHTML = tile(i, "", 240); $("optName").textContent = nm(i); $("optPrice").textContent = priceT(i); $("optDesc").classList.toggle("hidden", !L3(i.d)); $("optDesc").textContent = L3(i.d); $("optQty").textContent = o.qty;
   const vk = vkeys(i), grp = (l, h) => `<div><span class="lab">${l}</span><div class="flex flex-wrap gap-2" role="radiogroup">${h}</div></div>`;
   $("optGroups").innerHTML = (vk.length > 1 ? grp(t("size"), vk.map((k) => chip("temp", k, `${vt(i, k)}<small class="block font-medium">${rm(i.v[k])}</small>`)).join("")) : "") + (i.fl ? grp(t("flav"), i.fl.map((f) => chip("fl", esc(f), esc(flT(f)))).join("")) : "") + (i.drink ? grp(t("sugar"), SUGARS.map((x) => chip("sugar", x, x + "%")).join("")) : "");
-  $("optConfirm").disabled = !!i.fl && !o.fl; $("optConfirm").textContent = i.fl && !o.fl ? t("flavPick") : `${t("addBag")} · ${rm(unit(o) * o.qty)}`;
+  $("optConfirm").disabled = !!i.fl && !o.fl; $("optConfirm").textContent = i.fl && !o.fl ? t("flavPick") : `${t(S.optTo === "box" ? "addBox" : "addBag")} · ${rm(unit(o) * o.qty)}`; $("optLater").classList.toggle("hidden", S.optTo === "box"); $("optLater").disabled = $("optConfirm").disabled;
 }
-function confirmItem() { if (shut() || !canBuy(item(S.opt.id)) || (item(S.opt.id).fl && !S.opt.fl)) return; const l = { ...S.opt, note: $("optNote").value.trim() }, e = S.bag.find((x) => same(x, l)); e ? e.qty += l.qty : S.bag.push(l); delete S.refs.bag; flyToBag(); close("optModal"); bag(); toast(t("added")); }
+function confirmItem(to = S.optTo) { if (!canBuy(item(S.opt.id)) || (item(S.opt.id).fl && !S.opt.fl) || (to === "bag" && shut())) return; const l = { ...S.opt, note: $("optNote").value.trim() }; if (to === "box") { addToBox(l); close("optModal"); special(); if ($("addModal").classList.contains("open")) addUI(); return toast(t("addedBox")); } const e = S.bag.find((x) => same(x, l)); e ? e.qty += l.qty : S.bag.push(l); delete S.refs.bag; flyToBag(); close("optModal"); bag(); toast(t("added")); }
 let flying = 0;
 function flyToBag() {   // the item picture glides along one smooth curve into the bag button at the top, then the bag gives a little bump
   const from = $("optImg"), pic = from && from.querySelector("img"), to = document.querySelector('header [data-do="bag"]');
@@ -768,11 +806,12 @@ function bag() {
 }
 /* the bag and the pastry box stay on this phone for a day, so a refresh or a closed page does not lose them. An order that was already opened in WhatsApp is not brought back */
 const BAGK = "bag:" + CONFIG.REF; let bagReady = false; const sentAs = { bag: "", box: "" };
-function saveBag() { if (!bagReady) return; try { if (S.bag.length || S.box.length) localStorage.setItem(BAGK, JSON.stringify({ at: Date.now(), bag: S.bag, box: S.box, pay: S.pay, sent: sentAs })); else localStorage.removeItem(BAGK); } catch (e) {} }
+function saveBag() { if (!bagReady) return; try { if (S.bag.length || boxAll()) localStorage.setItem(BAGK, JSON.stringify({ at: Date.now(), bag: S.bag, box: S.box, ex: S.ex, pay: S.pay, sent: sentAs })); else localStorage.removeItem(BAGK); } catch (e) {} }
 function loadBag() {
   let o = null; try { o = JSON.parse(localStorage.getItem(BAGK)); } catch (e) {} bagReady = true; if (!o || !(Date.now() - o.at < 864e5)) return saveBag(); const s = o.sent || {}, list = (x) => (Array.isArray(x) ? x : []);
-  if (s.bag !== JSON.stringify(o.bag)) S.bag = list(o.bag).filter((l) => { const i = l && item(l.id); if (!canBuy(i) || (i.v ? !i.v[l.temp] : l.temp) || (i.fl ? !i.fl.includes(l.fl) : l.fl) || !(l.qty >= 1 && l.qty <= 200)) return false; if (i.drink && !SUGARS.includes(l.sugar)) l.sugar = 100; if (!i.drink) l.sugar = ""; l.qty = Math.round(l.qty); l.note = String(l.note || "").slice(0, 140); return true; });
-  if (s.box !== JSON.stringify(o.box)) S.box = list(o.box).filter((id) => BOX.flavours.includes(id)).slice(0, BOX_MAX);
+  const good = (x) => list(x).filter((l) => { const i = l && item(l.id); if (!canBuy(i) || (i.v ? !i.v[l.temp] : l.temp) || (i.fl ? !i.fl.includes(l.fl) : l.fl) || !(l.qty >= 1 && l.qty <= 200)) return false; if (i.drink && !SUGARS.includes(l.sugar)) l.sugar = 100; if (!i.drink) l.sugar = ""; l.qty = Math.round(l.qty); l.note = String(l.note || "").slice(0, 140); return true; });
+  if (s.bag !== JSON.stringify(o.bag)) S.bag = good(o.bag);
+  if (s.box !== JSON.stringify([o.box, o.ex])) { S.box = list(o.box).filter((id) => BOX.flavours.includes(id)).slice(0, BOX_MAX); S.ex = good(o.ex); }
   if (o.pay === "qr") S.pay = "qr"; special(); bag();
 }
 /* a phone cannot scan its own screen: save the QR as a picture, then open it in the bank app */
@@ -798,7 +837,7 @@ function findUI() { // one card per place, with its own hours
 function lang(l) {
   S.lang = l; S.refs = {}; try { sessionStorage.setItem("secawan-menu-lang", l); } catch (e) {} document.documentElement.lang = { en: "en", bm: "ms", zh: "zh-Hans" }[l];
   document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = t(e.dataset.i))); document.querySelectorAll("[data-ph]").forEach((e) => (e.placeholder = t(e.dataset.ph))); document.querySelectorAll("#langSwitch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  splitH1(); findUI(); placeUI(); show(); special(); grid(); bag(); if (S.opt) opt(); tick(); if (window.sheetReady) checkUI();
+  splitH1(); findUI(); placeUI(); show(); special(); grid(); bag(); addUI(); if (S.opt) opt(); tick(); if (window.sheetReady) checkUI();
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button, a, .scrim"); if (!b) return; const d = b.dataset;
@@ -808,16 +847,21 @@ document.addEventListener("click", (e) => {
   if (d.place) { S.place = +d.place; S.refs = {}; placeUI(); special(); tick(); return; }
   if (d.in) { if (S.box.length >= BOX_MAX) return; S.box.push(d.in); delete S.refs.pre; err("preErr"); return special(S.box.length - 1); } if (d.out) { S.box.splice(+d.out, 1); delete S.refs.pre; return special(); } if (d.bn) { const [id, v] = d.bn.split(","); return setBox(id, boxCountOf(id) + +v); }
   if (d.qrsave) return saveQr();
-  if (b.id === "depGo") return !S.box.length ? toast(t("boxNone")) : $("depBox").scrollIntoView({ block: "start", behavior: "smooth" });
+  if (b.id === "depGo") return !boxAll() ? toast(t("boxNone")) : $("depBox").scrollIntoView({ block: "start", behavior: "smooth" });
   if (b.id === "searchX") { S.q = $("menuSearch").value = ""; grid(); return $("menuSearch").focus(); }
   if (b.id === "preBtn") return sendPre();
+  if (d.boxadd) { if (S.add.g !== d.boxadd) S.add.cat = ""; S.add.g = d.boxadd; S.add.q = $("addSearch").value = ""; $("addTabs").scrollLeft = 0; addUI(); $("addList").scrollTop = 0; open("addModal"); $("addList").scrollTop = 0; return; }
+  if (d.addcat) { S.add.cat = d.addcat; addUI(); $("addList").scrollTop = 0; const x = $("addTabs").querySelector('[aria-selected="true"]'); return $("addTabs").scrollTo({ left: x.offsetLeft - ($("addTabs").clientWidth - x.offsetWidth) / 2 }); }
+  if (d.addx) return openItem(d.addx, "box"); if (b.id === "addDone") return close("addModal"); if (b.id === "optLater") return confirmItem("box"); if (b.id === "toBox") return bagToBox();
+  if (d.xq) { const [k, v] = d.xq.split(",").map(Number); return exQty(k, v); } if (d.xout) return exQty(+d.xout, -1);
   if (d.do === "bag") { bag(); return open("bagModal"); } if (d.do === "menu") { close("bagModal"); return $("menu").scrollIntoView(); }
-  if (b.id === "optConfirm") return confirmItem(); if (b.id === "reviewBtn") return sendBag(); if (b.id === "sendWa" && S.sumKind === "bag") { if (shut()) e.preventDefault(); else { loyStamp("bag"); sentAs.bag = JSON.stringify(S.bag); saveBag(); } } else if (b.id === "sendWa" && S.sumKind === "pre" && $("prePhone")) { loyStamp("pre"); sentAs.box = JSON.stringify(S.box); saveBag(); }
+  if (b.id === "optConfirm") return confirmItem(); if (b.id === "reviewBtn") return sendBag(); if (b.id === "sendWa" && S.sumKind === "bag") { if (shut()) e.preventDefault(); else { loyStamp("bag"); sentAs.bag = JSON.stringify(S.bag); saveBag(); } } else if (b.id === "sendWa" && S.sumKind === "pre" && $("prePhone")) { loyStamp("pre"); sentAs.box = JSON.stringify([S.box, S.ex]); saveBag(); }
 });
 $("flavs").addEventListener("change", (e) => { if (e.target.dataset.bnum) setBox(e.target.dataset.bnum, e.target.value); });
+$("addSearch").addEventListener("input", (e) => { S.add.q = e.target.value; addUI(); $("addList").scrollTop = 0; }); $("addSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
 $("menuSearch").addEventListener("input", (e) => { S.q = e.target.value; grid(); }); $("menuSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
 $("preDate").addEventListener("change", () => { err("preErr"); delete S.refs.pre; preDates(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") ["sumModal", "optModal", "bagModal"].some((m) => $(m).classList.contains("open") && (close(m), true)); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") ["sumModal", "optModal", "addModal", "bagModal"].some((m) => $(m).classList.contains("open") && (close(m), true)); });
 const PLACES_IMG = ["img/", "img/hero/", "https://hstudio24.github.io/secawan-coffee-kk/"];
 document.addEventListener("error", (e) => { const m = e.target, n = m.tagName === "IMG" && /([\w-]+\.webp)$/.exec(m.getAttribute("src") || ""), k = +(m.dataset && m.dataset.tryn || 0); if (n && k < PLACES_IMG.length) { m.dataset.tryn = k + 1; m.src = PLACES_IMG[k] + n[1]; } else if (m.dataset) m.dataset.over = 1; }, true);
 document.addEventListener("error", (e) => { if (e.target.tagName === "IMG" && !(e.target.dataset.tryn && !e.target.dataset.over)) { e.target.style.visibility = "hidden"; e.target.parentElement.classList.add("noimg"); } }, true);   // a picture that fails to load leaves a clean plate, not a broken icon
@@ -883,11 +927,11 @@ function readMenu(text) {   // gives { items, tabs, box, notes } or { fail, note
     const v = {}, bad = VK.concat("price").filter((k) => g(k) && money(g(k)) === null); VK.forEach((k) => { const x = money(g(k)); if (x !== null) v[k] = x; }); if (bad.length) bad.forEach((k) => notes.push(["ckPrice", { r, n: name, v: g(k).slice(0, 30) }])); if (bad.length && !Object.keys(v).length) return;
     const many = Object.keys(v).length > 0, price = many ? Math.min(...Object.values(v)) : money(g("price")), fl = [...new Set(g("fl").split(/[,;、，]/).map((x) => x.trim().slice(0, 30)).filter(Boolean))].slice(0, 12); if (price === null) soon++;
     const yn = (c, d) => { const v = low(g(c)); if (YES.includes(v)) return true; if (v && !NO.includes(v)) { notes.push(["ckYes", { r, n: name, v: g(c).slice(0, 30) }]); return d; } return v ? false : d; };
-    const old = BASE.items.find((i) => low(i.n[0]) === low(name)), pv = low(g("pic")), pm = pv ? BASE.items.find((i) => low(i.n[0]) === pv) : at.pic < 0 ? old : null; if (pv && !pm) notes.push(["ckPic", { r, n: name, v: g("pic").slice(0, 40) }]);
+    const old = BASE.items.find((i) => low(i.n[0]) === low(name)), pv = low(g("pic")), pm = pv ? BASE.items.find((i) => low(i.n[0]) === pv) : old; if (pv && !pm) notes.push(["ckPic", { r, n: name, v: g("pic").slice(0, 40) }]);
     const cn = (g("cat") || (old ? BASE.tabs.find((x) => x[0] === old.cat)[1][0] : "Menu")).slice(0, 30), known = BASE.tabs.find((x) => x[1].some((y) => low(y) === low(cn))); let tab = tabs.find((x) => (known ? x[0] === known[0] : low(x[1][0]) === low(cn))); if (!tab) tabs.push(tab = known || ["s" + tabs.length, [cn, cn, cn]]);
     let id = old ? old.id : "x" + [...low(name)].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36); used[id] = (used[id] || 0) + 1; if (used[id] > 1) id += "-" + used[id];
     const drink = yn("drink", many || (pm ? !!pm.drink : false) || BASE.items.some((i) => i.cat === tab[0] && i.drink)), txt = (a, b, i) => g(a).slice(0, 140) || (old ? old[b][i] : "") , d0 = txt("d0", "d", 0);
-    items.push({ id, cat: tab[0], price, ...(many ? { v } : {}), ...(fl.length ? { fl } : {}), tint: pm ? pm.tint : TINTS[items.length % TINTS.length], n: [name, g("n1").slice(0, 60) || name, g("n2").slice(0, 60) || name], d: [at.d0 < 0 ? d0 : g("d0").slice(0, 140), g("d1").slice(0, 140) || g("d0").slice(0, 140), g("d2").slice(0, 140) || g("d0").slice(0, 140)], ...(pm ? { img: pm.img, ph: pm.ph, q: pm.q, h: pm.h || 80, deep: pm.deep } : {}), ...(old && old === pm && old.w ? { w: old.w } : {}), drink: drink ? 1 : 0, sold: yn("sold", false), pick: yn("pick", false) });
+    items.push({ id, cat: tab[0], price, ...(many ? { v } : {}), ...(fl.length ? { fl } : {}), tint: pm ? pm.tint : TINTS[items.length % TINTS.length], n: [name, g("n1").slice(0, 60) || (old ? old.n[1] : name), g("n2").slice(0, 60) || (old ? old.n[2] : name)], d: [at.d0 < 0 ? d0 : g("d0").slice(0, 140), g("d1").slice(0, 140) || g("d0").slice(0, 140), g("d2").slice(0, 140) || g("d0").slice(0, 140)], ...(pm ? { img: pm.img, ph: pm.ph, q: pm.q, h: pm.h || 80, deep: pm.deep } : {}), ...(old && old === pm && old.w ? { w: old.w } : {}), drink: drink ? 1 : 0, sold: yn("sold", false), pick: yn("pick", false) });
   });
   if (!items.length) return { fail: "ckEmpty", notes }; if (soon) notes.push(["ckSoon", { n: soon }]);
   const place = (x) => { const k = BASE.tabs.findIndex((y) => y[0] === x[0]); return k < 0 ? 99 : k; }; tabs.sort((a, b) => place(a) - place(b)); let box = null; if (BASE.box) { const bc = BASE.items.find((i) => i.id === BASE.box[0]).cat; box = items.filter((i) => i.cat === bc && canBuy(i)); box = box.map((i) => i.id); }
@@ -896,14 +940,14 @@ function readMenu(text) {   // gives { items, tabs, box, notes } or { fail, note
 /* Our picks: the sheet decides (Our picks? = yes). While the sheet still has the 5 yes marks it was made with, the page shows its own list of eye-catching drinks */
 const FIRST_YES = "acl,cortado,croissant,guava,mbe", OWN_PICKS = PICKS.map((i) => i.id);
 function useMenu(m) {   // put a new menu on the page and keep the customer's bag correct
-  const before = JSON.stringify([S.bag, total(), S.box, typeof preTotal === "function" ? preTotal() : 0]), yes = m.items.filter((i) => i.pick), pick = (yes.map((i) => i.id).sort().join() === FIRST_YES ? OWN_PICKS.map((id) => m.items.find((i) => i.id === id)) : yes).filter(canBuy), can = m.items.filter((i) => canBuy(i) && (i.img || i.ph)), was = PICKS[cur] && PICKS[cur].id;
+  const before = JSON.stringify([S.bag, total(), S.box, S.ex, preTotal()]), yes = m.items.filter((i) => i.pick), pick = (yes.map((i) => i.id).sort().join() === FIRST_YES ? OWN_PICKS.map((id) => m.items.find((i) => i.id === id)) : yes).filter(canBuy), can = m.items.filter((i) => canBuy(i) && (i.img || i.ph)), was = PICKS[cur] && PICKS[cur].id;
   ITEMS = m.items; TABS = m.tabs; PICKS = pick.length ? pick : can.length ? can.slice(0, 5) : m.items.slice(0, 5); cur = Math.max(0, PICKS.findIndex((i) => i.id === was)); if (!TABS.some((x) => x[0] === S.tab)) S.tab = TABS[0][0];
   const fit = (l) => { const i = item(l.id); if (!canBuy(i) || (i.v && !i.v[l.temp]) || (i.fl && l.fl && !i.fl.includes(l.fl))) return false; if (!i.v) l.temp = ""; if (!i.fl) l.fl = ""; l.sugar = i.drink ? (l.sugar === "" ? 100 : l.sugar) : ""; return true; };
-  S.bag = S.bag.filter((l) => fit(l) && (!item(l.id).fl || l.fl));
+  [S.bag, S.ex] = [S.bag, S.ex].map((x) => x.filter((l) => fit(l) && (!item(l.id).fl || l.fl)));
   if (m.box) { BOX.flavours = m.box; S.box = S.box.filter((id) => m.box.includes(id)); }
   if (S.opt) { const i = item(S.opt.id); if (!canBuy(i)) { if ($("optModal").classList.contains("open")) { close("optModal"); toast(t("soldOut")); } S.opt = null; } else if (!fit(S.opt)) { S.opt.temp = vkeys(i)[0] || ""; S.opt.fl = ""; fit(S.opt); } }
-  show(); if (m.box) special(); grid(); bag(); if (S.opt) opt(); tick();
-  if (JSON.stringify([S.bag, total(), S.box, typeof preTotal === "function" ? preTotal() : 0]) !== before) { S.refs = {}; close("sumModal"); toast(t("menuNew")); }
+  show(); special(); grid(); bag(); addUI(); if (S.opt) opt(); tick();
+  if (JSON.stringify([S.bag, total(), S.box, S.ex, preTotal()]) !== before) { S.refs = {}; close("sumModal"); toast(t("menuNew")); }
 }
 let sheetText = null, sheetState = { k: CONFIG.MENU_SHEET ? "ckWait" : "ckOff", notes: [] }, sheetBusy = false;
 function checkUI() {
